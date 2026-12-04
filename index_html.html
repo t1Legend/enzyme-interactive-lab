@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آزمایشگاه تعاملی آنزیم</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --ink:#292044;--muted:#716b83;--purple:#7650c8;
+ --pink:#ef5b9c;--green:#83c94d;--line:#e9e2f1;
+ --shadow:0 16px 42px #37235a12;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;
+ background:radial-gradient(circle at 12% 8%,#f8e9f4 0,transparent 28%),
+ radial-gradient(circle at 90% 30%,#e9f6e1 0,transparent 25%),#f7f5fb;
+}
+header{
+ padding:25px 5vw 16px;display:flex;justify-content:space-between;
+ align-items:center;gap:14px;flex-wrap:wrap
+}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{
+ width:48px;height:48px;border-radius:16px;
+ background:linear-gradient(145deg,#9b72e8,#6841b8);
+ display:grid;place-items:center;color:white;font-size:26px
+}
+.brand h1{font-size:clamp(20px,3vw,29px);margin:0;font-weight:900}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.pill{
+ background:#fff;border:1px solid var(--line);border-radius:99px;
+ padding:8px 14px;color:#685a82;font-size:12px
+}
+main{max-width:1180px;margin:auto;padding:10px 22px 55px}
+.intro{margin:10px 0 22px}
+.intro h2{font-size:clamp(22px,3vw,30px);margin:0 0 5px}
+.intro p,.muted{margin:0;color:var(--muted);line-height:2;font-size:13px}
+.panel{
+ background:#ffffffed;border:1px solid var(--line);
+ border-radius:23px;box-shadow:var(--shadow);overflow:hidden;
+ margin-top:20px;padding:19px 21px
+}
+.panel h3{margin:0 0 8px;font-size:17px}
+.panel-head{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;flex-wrap:wrap;margin-bottom:12px
+}
+.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.scene{
+ min-height:350px;border-radius:18px;background:linear-gradient(145deg,#fbf7ff,#eee5fa);
+ display:grid;place-items:center;padding:12px;position:relative
+}
+.scene svg{width:100%;max-width:650px}
+.enzyme{fill:url(#eg);stroke:#51358f;stroke-width:4}
+.site{fill:#f4eefa;stroke:#4e337f;stroke-width:3}
+.substrate{fill:url(#sg);stroke:#ad2c68;stroke-width:3}
+.regulator{fill:url(#rg);stroke:#4e8d2b;stroke-width:3}
+.moving{transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.molecule-label{font-size:15px;font-weight:800;fill:#33264f}
+.scene-caption{font-size:12px;color:#706481;text-align:center;margin-top:8px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.btn{
+ border:0;border-radius:12px;padding:10px 15px;cursor:pointer;
+ font:700 13px Vazirmatn;background:#f0eafa;color:#6845b3;
+ transition:.2s
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--purple);color:white}
+.btn.green{background:#e8f7dc;color:#477d27}
+.btn.pink{background:#ffe5f0;color:#a52d66}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.info{
+ background:#f8f5fc;border-radius:15px;padding:15px;
+ font-size:13px;line-height:2;color:#665e75
+}
+.info h4{margin:0 0 8px;color:var(--ink)}
+.status{
+ background:#f4f0fa;border-radius:12px;padding:10px 12px;
+ margin-top:9px;font-size:12px
+}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#aaa;margin-left:6px}
+.dot.on{background:#78bd45}
+.metric{
+ background:#f5f1fa;border-radius:13px;padding:12px;text-align:center
+}
+.metric strong{display:block;font-size:21px;color:#6845b3}
+.metric span{font-size:11px;color:#776d88}
+.progress{height:9px;background:#eee8f5;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#9b72e8,#ef5b9c);transition:width .2s}
+.chartbox{background:#fcfaff;border:1px solid var(--line);border-radius:15px;padding:10px;min-width:0}
+canvas.chart{width:100%;height:270px;display:block}
+.controls-box{background:#f8f5fc;border-radius:15px;padding:15px;display:grid;gap:13px}
+.range{display:grid;gap:7px}
+.range label{font-size:12px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--purple)}
+select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit;color:var(--ink)}
+.explain{background:#fff;border-radius:12px;padding:12px;font-size:12px;line-height:2;color:#665e75}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs .active{background:var(--purple);color:white}
+.stage-title{display:flex;align-items:center;gap:8px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#706980;margin-top:8px}
+.legend i{display:inline-block;width:17px;height:4px;border-radius:5px;margin-left:5px}
+.model-title{margin:20px 0 10px;font-size:19px;color:#292044}
+#threeContainer{
+ height:540px;position:relative;overflow:hidden;border-radius:22px;
+ background:
+ radial-gradient(ellipse at 50% 40%,#38596b 0%,#193749 48%,#0b1c2b 100%);
+ border:1px solid #496477;
+ box-shadow:inset 0 0 55px #071725aa,0 12px 30px #182f421c;
+}
+#threeContainer canvas{display:block;width:100%;height:100%;cursor:grab}
+#threeContainer canvas:active{cursor:grabbing}
+.model-label{
+ position:absolute;z-index:2;color:#fff;font-weight:800;font-size:13px;
+ text-shadow:0 2px 8px #071925;pointer-events:none;
+ background:#081c2c99;border:1px solid #ffffff24;
+ border-radius:9px;padding:5px 10px;backdrop-filter:blur(5px)
+}
+.label-enzyme{right:7%;top:17%}
+.label-substrate{left:8%;top:19%;color:#c6f7d8}
+.label-site{right:9%;bottom:27%;color:#ffd9f0}
+.label-product{left:8%;bottom:25%;color:#ffe3a2}
+.three-help{
+ position:absolute;bottom:10px;right:12px;left:12px;
+ color:#e4f0f3;text-align:center;font-size:11px;
+ background:#071925aa;border-radius:10px;padding:9px;pointer-events:none
+}
+.model-toolbar{
+ display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center
+}
+.model-toolbar .btn{font-size:12px}
+.model-key{
+ display:flex;gap:15px;flex-wrap:wrap;margin-top:11px;
+ color:#dcebf0;font-size:11px;position:absolute;top:10px;right:12px;
+ z-index:3;pointer-events:none
+}
+.model-key span{display:flex;align-items:center;gap:5px}
+.model-key i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.model-description{
+ background:#f6f2fb;border-radius:13px;padding:12px 14px;
+ font-size:12px;line-height:2;color:#625875;margin-top:11px
+}
+.stage10{scroll-margin-top:15px}
+#bismillahLoader{
+ position:fixed;inset:0;z-index:99999;background:radial-gradient(circle,#263f50,#091925);
+ color:#fff;display:flex;align-items:center;justify-content:center;
+ flex-direction:column;gap:18px;transition:opacity .7s,visibility .7s
+}
+#bismillahLoader.done{opacity:0;visibility:hidden;pointer-events:none}
+#bismillahLoader .bismillah{font-size:clamp(32px,5vw,55px);font-weight:900}
+.loader-ring{
+ width:46px;height:46px;border:4px solid #ffffff25;
+ border-top-color:#a8e1c0;border-radius:50%;animation:spin 1s linear infinite
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:800px){
+ .grid2{grid-template-columns:1fr}
+ #threeContainer{height:480px}
+}
+@media(max-width:520px){
+ main{padding:8px 12px 35px}
+ .panel{padding:15px}
+ .grid3{grid-template-columns:1fr 1fr}
+ .scene{min-height:280px}
+ #threeContainer{height:390px}
+ .model-label{font-size:10px;padding:4px 7px}
+ canvas.chart{height:235px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+<div id="bismillahLoader">
+ <div class="loader-ring"></div>
+ <div class="bismillah">به نام خدا</div>
+ <div>آزمایشگاه تعاملی آنزیم</div>
+</div>
+
+<header>
+ <div class="brand">
+  <div class="logo">⚗</div>
+  <div>
+   <h1>آزمایشگاه تعاملی آنزیم</h1>
+   <p>یادگیری ساختار و فعالیت آنزیم با آزمایش‌های تعاملی</p>
+  </div>
+ </div>
+ <span class="pill">۱۰ مرحله آموزشی</span>
+</header>
+
+<main>
+<section class="intro">
+ <h2>به آزمایشگاه آنزیم خوش آمدی</h2>
+ <p>در این آزمایشگاه می‌توانی اتصال سوبسترا، واکنش آنزیمی، سینتیک، مهارکننده‌ها، دناتوراسیون و دیگر مفاهیم آنزیمی را بررسی کنی.</p>
+  <p class="muted" style="margin-top:8px"><strong>نکته درباره داده‌ها:</strong> این آزمایشگاه یک مدل آموزشی عمومی است، نه گزارش آزمایش روی یک آنزیم مشخص. مقادیر پایه و شکل منحنی‌ها برای آموزش انتخاب شده‌اند. هرجا داده تجربیِ وابسته به نوع آنزیم در دسترس نباشد، نمودارها و شاخص‌ها به‌صورت شماتیک نمایش داده می‌شوند و نباید درصد واقعی فعالیت تلقی شوند.</p>
+</section>
+
+<section class="panel" id="stage1">
+ <div class="panel-head">
+  <h3>🧬 مرحله اول و دوم | مدل تعاملی آنزیم</h3>
+  <span class="pill" id="sceneMode">حالت پایه</span>
+ </div>
+ <div class="grid2">
+  <div>
+   <div class="scene">
+    <svg viewBox="0 0 680 430" aria-label="مدل شماتیک آنزیم">
+     <defs>
+      <linearGradient id="eg"><stop stop-color="#b18af0"/><stop offset=".55" stop-color="#855bd0"/><stop offset="1" stop-color="#5e3b9e"/></linearGradient>
+      <linearGradient id="sg"><stop stop-color="#ff9bc4"/><stop offset="1" stop-color="#e94d91"/></linearGradient>
+      <linearGradient id="rg"><stop stop-color="#c4f18d"/><stop offset="1" stop-color="#79bd42"/></linearGradient>
+     </defs>
+     <g id="enzymeShape">
+      <path class="enzyme" d="M180 220 C155 165 205 105 265 126 C294 72 378 78 402 128 C465 103 518 151 494 205 C548 250 510 324 454 319 C422 376 340 369 317 326 C255 365 187 324 205 273 C170 264 159 242 180 220Z"/>
+      <path class="site" d="M286 119 C302 146 331 150 351 119 C366 98 389 105 396 128 C382 163 360 178 338 179 C309 178 284 158 274 137Z"/>
+      <path class="site" d="M462 214 C492 201 512 218 510 242 C507 266 484 278 460 264 C445 250 446 228 462 214Z"/>
+     </g>
+     <text x="340" y="235" text-anchor="middle" class="molecule-label">آنزیم</text>
+     <g id="substrateGroup" class="moving">
+      <path class="substrate" d="M292 34 Q292 18 309 18 H371 Q388 18 388 35 V54 Q388 68 373 68 H355 L340 84 L325 68 H307 Q292 68 292 54Z"/>
+      <text x="340" y="49" text-anchor="middle" class="molecule-label">S</text>
+     </g>
+     <g id="regulatorGroup" class="moving">
+      <path class="regulator" d="M552 205 L579 205 L593 228 L579 251 L552 251 L538 228Z"/>
+      <text x="566" y="233" text-anchor="middle" class="molecule-label">R</text>
+     </g>
+     <g id="productGroup" opacity="0">
+      <path fill="#ffbd55" stroke="#b87519" stroke-width="3" d="M292 34 Q292 18 309 18 H332 L340 43 L325 68 H307 Q292 68 292 54Z"/>
+      <path fill="#ffbd55" stroke="#b87519" stroke-width="3" d="M348 43 L356 18 H371 Q388 18 388 35 V54 Q388 68 373 68 H355 L340 43Z"/>
+      <text x="316" y="50" text-anchor="middle" class="molecule-label">P₁</text>
+      <text x="365" y="50" text-anchor="middle" class="molecule-label">P₂</text>
+     </g>
+    </svg>
+   </div>
+   <div class="scene-caption" id="sceneCaption">برای شروع، سوبسترا را به جایگاه فعال متصل کن.</div>
+   <div class="controls">
+    <button class="btn primary" id="bindSub">اتصال سوبسترا</button>
+    <button class="btn green" id="bindReg">اتصال تنظیم‌کننده</button>
+    <button class="btn pink" id="unbind">جداکردن مولکول‌ها</button>
+    <button class="btn" id="reset">بازنشانی</button>
+   </div>
+  </div>
+  <div>
+   <div class="info">
+    <h4>وضعیت آزمایش</h4>
+    <p id="explain">آنزیم در حالت پایه قرار دارد. سوبسترا هنوز به جایگاه فعال متصل نشده است.</p>
+    <div class="status"><span class="dot" id="activeDot"></span><span id="activeStatus">جایگاه فعال: آزاد</span></div>
+    <div class="status"><span class="dot" id="regDot"></span><span id="regStatus">جایگاه تنظیمی: آزاد</span></div>
+   </div>
+   <div class="info" style="margin-top:12px">
+    <h4>راهنمای آزمایش</h4>
+    ۱. سوبسترا را به جایگاه فعال متصل کن.<br>
+    ۲. مولکول تنظیم‌کننده را وارد کن.<br>
+    ۳. واکنش را اجرا کن و محصولات را ببین.
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="panel" id="stage3">
+ <h3>⚗️ مرحله سوم | شبیه‌سازی واکنش آنزیمی</h3>
+ <p class="muted">پس از اتصال سوبسترا، واکنش را اجرا کن تا سوبسترا به دو محصول تبدیل شود.</p>
+ <div class="controls">
+  <button class="btn primary" id="runReaction" disabled>▶ شروع واکنش</button>
+  <button class="btn" id="clearProducts">پاک‌کردن محصولات</button>
+ </div>
+ <div class="progress"><i id="reactionProgress"></i></div>
+ <div class="grid3" style="margin-top:13px">
+  <div class="metric"><strong id="productCount">۰</strong><span>محصول تولیدشده</span></div>
+  <div class="metric"><strong id="reactionRate">۰</strong><span>سرعت نمایشی</span></div>
+  <div class="metric"><strong id="reactionState">آماده</strong><span>وضعیت واکنش</span></div>
+ </div>
+ <p class="muted" id="reactionMessage" style="margin-top:10px">ابتدا سوبسترا را متصل کن.</p>
+</section>
+
+<section class="panel" id="stage4">
+ <h3>📊 مرحله چهارم | تأثیر غلظت سوبسترا بر سرعت واکنش آنزیمی</h3>
+ <p class="muted">با افزایش غلظت سوبسترا، سرعت واکنش افزایش می‌یابد و به حداکثر سرعت نزدیک می‌شود.</p>
+ <div class="grid2" style="margin-top:14px">
+  <div class="chartbox">
+   <canvas class="chart" id="kineticsChart"></canvas>
+   <div class="legend"><span><i style="background:#7650c8"></i>بدون مهارکننده</span><span><i style="background:#ef5b9c"></i>با مهارکننده (مدل)</span></div>
+  </div>
+  <div class="controls-box">
+   <div class="range">
+    <label><span>غلظت نسبی سوبسترا [S]</span><strong id="substrateValue">۵</strong></label>
+    <input id="substrateConcentration" type="range" min="0" max="20" step=".5" value="5">
+   </div>
+   <label style="font-size:13px"><input id="inhibitorToggle" type="checkbox"> نمایش مدل مهار غیررقابتی خالص</label>
+   <div class="range">
+    <label><span>ضریب کاهش Vmax در مدل آموزشی</span><strong id="inhibitorValue">۰٫۴</strong></label>
+    <input id="inhibitorStrength" type="range" min="0" max=".8" step=".05" value=".4">
+   </div>
+   <div class="grid3">
+    <div class="metric"><strong id="currentVelocity">۵۰</strong><span>سرعت فعلی</span></div>
+    <div class="metric"><strong id="vmaxValue">۱۰۰</strong><span>Vmax</span></div>
+    <div class="metric"><strong id="kmValue">۵</strong><span>Km</span></div>
+   </div>
+   <p class="explain" id="kineticsExplanation">رابطه بر پایه معادله مایکلِیس–منتن است. پارامتر مهار در این بخش فقط برای نمایش رفتار مدل است و داده آزمایشگاهی یا درصد واقعی مهار نیست.</p>
+  </div>
+ </div>
+</section>
+
+<section class="panel" id="stage5">
+ <h3>🌡️ مرحله پنجم | آزمایشگاه دما و pH</h3>
+ <p class="muted">دما و pH بر فعالیت آنزیم اثر می‌گذارند؛ الگوی نمایش‌داده‌شده شماتیک و نرمال‌شده است و نماینده یک آنزیم مشخص یا داده اندازه‌گیری‌شده نیست.</p>
+ <div class="grid2" style="margin-top:14px">
+  <div class="chartbox"><canvas class="chart" id="environmentChart"></canvas></div>
+  <div class="controls-box">
+   <div class="range">
+    <label><span>دمای محیط</span><strong id="temperatureLabel">۳۷°C</strong></label>
+    <input id="temperatureRange" type="range" min="0" max="90" value="37">
+   </div>
+   <div class="range">
+    <label><span>pH محیط</span><strong id="phLabel">۷٫۰</strong></label>
+    <input id="phRange" type="range" min="0" max="14" step=".1" value="7">
+   </div>
+   <div class="metric"><strong id="activityPercent">۱٫۰۰</strong><span>شاخص نسبیِ نرمال‌شده در مدل</span></div>
+   <p class="explain" id="environmentExplanation">نمودار صرفاً شماتیک است؛ نقطه شروع ۳۷°C و pH=۷ مقدار بهینه عمومی نیست. دما و pH بهینه به نوع آنزیم وابسته‌اند.</p>
+  </div>
+ </div>
+
+ <h4 class="model-title">مدل سه‌بعدی آنزیم</h4>
+ <div id="threeContainer" aria-label="مدل سه‌بعدی آنزیم و جایگاه فعال">
+  <div class="model-key">
+   <span><i style="background:#718da9"></i>آنزیم</span>
+   <span><i style="background:#77d6a0"></i>سوبسترا</span>
+   <span><i style="background:#f1c15f"></i>محصولات</span>
+  </div>
+  <div class="model-label label-enzyme">آنزیم</div>
+  <div class="model-label label-substrate">سوبسترا</div>
+  <div class="model-label label-site">جایگاه فعال</div>
+  <div class="model-label label-product">محصولات</div>
+  <div class="three-help">مدل را با ماوس یا انگشت بچرخان؛ با اسکرول یا دو انگشت بزرگ‌نمایی کن.</div>
+ </div>
+
+ <div class="model-toolbar">
+  <button class="btn primary" id="modelBind">۱. اتصال سوبسترا</button>
+  <button class="btn green" id="modelReact">۲. انجام واکنش</button>
+  <button class="btn pink" id="modelRelease">۳. آزادسازی محصولات</button>
+  <button class="btn" id="modelReset">بازنشانی مدل</button>
+  <button class="btn" id="modelRotate">چرخش خودکار: روشن</button>
+ </div>
+
+ <div class="model-description" id="modelDescription">
+  <strong>مرحله اول:</strong> سوبسترا به سمت حفره جایگاه فعال حرکت می‌کند. شکل جایگاه فعال با سوبسترا تناسب دارد.
+ </div>
+
+ <div class="model-description">
+  <strong>راهنمای علمی:</strong>
+  مدل سه‌بعدی، نمایش آموزشی و شماتیک از ساختار آنزیم است؛ شکل دقیق یک پروتئین مشخص یا ساختار اتمی واقعی را نشان نمی‌دهد.
+ </div>
+
+ <div class="controls">
+  <button class="btn" id="sync3D">هماهنگ‌سازی با آزمایش</button>
+  <button class="btn" id="resetEnvironment">بازنشانی دما و pH</button>
+ </div>
+</section>
+
+<section class="panel" id="stage6">
+ <h3>🧪 مرحله ششم | مهارکننده‌های آنزیمی</h3>
+ <p class="muted">نوع مهارکننده را انتخاب کن و اثر آن را بر Km، Vmax و سرعت واکنش مشاهده کن.</p>
+ <div class="tabs" style="margin:14px 0">
+  <button class="btn active" data-inhibitor="competitive">مهار رقابتی</button>
+  <button class="btn" data-inhibitor="noncompetitive">غیررقابتی خالص</button>
+  <button class="btn" data-inhibitor="uncompetitive">نارقابتی</button>
+ </div>
+ <div class="grid2">
+  <div class="chartbox">
+   <canvas class="chart" id="inhibitorChart"></canvas>
+   <div class="legend"><span><i style="background:#7650c8"></i>بدون مهارکننده</span><span><i style="background:#ef5b9c"></i>با مهارکننده</span></div>
+  </div>
+  <div class="controls-box">
+   <div class="range">
+    <label><span>غلظت سوبسترا</span><strong id="stage6SubstrateLabel">۵</strong></label>
+    <input id="stage6Substrate" type="range" min="0" max="30" step=".5" value="5">
+   </div>
+   <div class="range">
+    <label><span>نسبت غلظت مهارکننده به Ki ([I]/Ki)</span><strong id="stage6StrengthLabel">۱</strong></label>
+    <input id="stage6Strength" type="range" min="0" max="4" step=".1" value="1">
+   </div>
+   <div class="grid3">
+    <div class="metric"><strong id="stage6Vmax">۱۰۰</strong><span>Vmax ظاهری</span></div>
+    <div class="metric"><strong id="stage6Km">۵</strong><span>Km ظاهری</span></div>
+    <div class="metric"><strong id="stage6Velocity">۵۰</strong><span>سرعت</span></div>
+   </div>
+   <p class="explain" id="stage6Explanation">مهارکننده رقابتی برای اتصال به جایگاه فعال با سوبسترا رقابت می‌کند.</p>
+  </div>
+ </div>
+ <p class="muted" style="margin-top:10px">مدل سینتیکی ایده‌آل با Vmax پایه ۱۰۰ و Km پایه ۵ واحد نسبی رسم شده است. محور غلظت مهارکننده به‌صورت نسبت [I]/Ki در نظر گرفته می‌شود؛ این مقادیر نمونه آموزشی‌اند، نه ثابت‌های یک آنزیم واقعی. مهار غیررقابتی خالص یک حالت ایده‌آل است.</p>
+</section>
+
+<section class="panel" id="stage7">
+ <h3>🧫 مرحله هفتم | اثر غلظت آنزیم بر سرعت واکنش</h3>
+ <p class="muted">در شرایطی که سوبسترا اشباع‌کننده باشد و سایر شرایط ثابت بمانند، Vmax با غلظت آنزیم نسبت مستقیم دارد. اعداد این نمودار واحدهای نسبی آموزشی‌اند.</p>
+ <div class="grid2" style="margin-top:14px">
+  <div class="chartbox"><canvas class="chart" id="enzymeConcChart"></canvas></div>
+  <div class="controls-box">
+   <div class="range">
+    <label><span>غلظت نسبی آنزیم</span><strong id="enzymeConcLabel">۱٫۰</strong></label>
+    <input id="enzymeConc" type="range" min=".1" max="5" step=".1" value="1">
+   </div>
+   <div class="metric"><strong id="enzymeVmax">۱۰۰</strong><span>Vmax نسبی</span></div>
+   <p class="explain" id="enzymeConcExplain">با دو برابر کردن غلظت آنزیم، در شرایط مناسب Vmax نیز تقریباً دو برابر می‌شود.</p>
+  </div>
+ </div>
+</section>
+
+<section class="panel" id="stage8">
+ <h3>⚡ مرحله هشتم | انرژی فعال‌سازی</h3>
+ <p class="muted">آنزیم با فراهم کردن مسیر واکنشی جایگزین، انرژی فعال‌سازی را کاهش می‌دهد؛ اما تعادل واکنش را تغییر نمی‌دهد.</p>
+ <div class="grid2" style="margin-top:14px">
+  <div class="chartbox"><canvas class="chart" id="energyChart"></canvas></div>
+  <div class="controls-box">
+   <div class="grid3">
+    <div class="metric"><strong id="eaWithout">بیشتر</strong><span>مانع انرژی بدون آنزیم</span></div>
+    <div class="metric"><strong id="eaWith">کمتر</strong><span>مانع انرژی با آنزیم</span></div>
+   </div>
+   <p class="explain">ارتفاع‌ها فقط برای مقایسه مفهومی رسم شده‌اند و واحد یا درصد تجربی نیستند. آنزیم مسیر واکنش را با انرژی فعال‌سازی کمتر فراهم می‌کند، اما اختلاف انرژی آزاد دو سوی واکنش و تعادل را تغییر نمی‌دهد.</p>
+  </div>
+ </div>
+</section>
+
+<section class="panel" id="stage9">
+ <h3>🧩 مرحله نهم | کوفاکتورها و کوآنزیم‌ها</h3>
+ <p class="muted">بعضی آنزیم‌ها برای عملکرد به اجزای غیرپروتئینی نیاز دارند. این اجزا می‌توانند یون‌های فلزی یا مولکول‌های آلی باشند.</p>
+ <div class="grid2" style="margin-top:14px">
+  <div class="chartbox"><canvas class="chart" id="cofactorChart"></canvas></div>
+  <div class="controls-box">
+   <label style="font-size:13px;font-weight:700">نوع عامل کمکی را انتخاب کن</label>
+   <select id="cofactorType">
+    <option value="none">بدون عامل کمکی</option>
+    <option value="mg">یون منیزیم Mg²⁺</option>
+    <option value="zn">یون روی Zn²⁺</option>
+    <option value="nad">کوآنزیم NAD⁺</option>
+   </select>
+   <div class="metric"><strong id="cofactorActivity">وابسته به آنزیم</strong><span>نیاز به عامل کمکی</span></div>
+   <p class="explain" id="cofactorExplain">وجود یا نبود هر عامل کمکی به آنزیم و واکنش مشخص بستگی دارد؛ برای همه آنزیم‌ها درصد فعالیت عمومی تعریف نمی‌شود.</p>
+  </div>
+ </div>
+</section>
+
+<section class="panel stage10" id="stage10">
+ <h3>🧬 مرحله دهم | آزمایشگاه دناتوراسیون آنزیم</h3>
+ <p class="muted">با تغییر دما، pH و افزودن مواد دناتوره‌کننده بررسی کن که چگونه ساختار فضایی آنزیم تغییر می‌کند و فعالیت آن کاهش می‌یابد.</p>
+ <div class="grid2" style="margin-top:14px">
+  <div>
+   <div class="chartbox"><canvas class="chart" id="denaturationCanvas"></canvas></div>
+   <div class="grid3" style="margin-top:10px">
+    <div class="metric"><strong id="denatActivity">زیاد</strong><span>برآورد کیفی فعالیت</span></div>
+    <div class="metric"><strong id="denatStructure">زیاد</strong><span>حفظ ساختار در مدل</span></div>
+    <div class="metric"><strong id="denatDamage">کم</strong><span>تغییر ساختار در مدل</span></div>
+   </div>
+  </div>
+  <div class="controls-box">
+   <div class="range">
+    <label><span>🌡️ دما</span><strong id="denatTempLabel">۳۷°C</strong></label>
+    <input id="denatTemp" type="range" min="0" max="100" value="37">
+   </div>
+   <div class="range">
+    <label><span>🧪 pH</span><strong id="denatPhLabel">۷٫۰</strong></label>
+    <input id="denatPh" type="range" min="0" max="14" step=".1" value="7">
+   </div>
+   <div class="range">
+    <label><span>مقدار نسبی ماده دناتوره‌کننده در شبیه‌سازی</span><strong id="denatChemicalLabel">۰</strong></label>
+    <input id="denatChemical" type="range" min="0" max="100" value="0">
+   </div>
+   <label style="font-size:12px;font-weight:700">نوع ماده</label>
+   <select id="denatAgent">
+    <option value="urea">اوره</option>
+    <option value="detergent">شوینده</option>
+    <option value="solvent">حلال آلی</option>
+   </select>
+   <div class="metric"><strong id="denatRemaining">زیاد</strong><span>برآورد کیفی فعالیت باقی‌مانده</span></div>
+   <p class="explain" id="denatMessage">ساختار آنزیم در شرایط مناسب قرار دارد.</p>
+   <div class="controls">
+    <button class="btn" id="denatReset">بازنشانی آزمایش</button>
+    <button class="btn pink" id="denatExtreme">شرایط شدید</button>
+   </div>
+  </div>
+ </div>
+ <p class="muted" style="margin-top:10px">این بخش فقط روند کیفی و شماتیک را نشان می‌دهد؛ خروجی آن درصد واقعی فعالیت یا میزان دناتوراسیون نیست. پاسخ واقعی به نوع پروتئین، غلظت ماده، زمان و شرایط آزمایش وابسته است. دناتوراسیون معمولاً ساختار فضایی را مختل می‌کند و لزوماً پیوندهای پپتیدی یا ساختار اولیه را نمی‌شکند.</p>
+</section>
+
+<section class="panel">
+ <h3>📘 جمع‌بندی آزمایشگاه</h3>
+ <p class="muted">آنزیم‌ها کاتالیزورهای زیستی هستند که سرعت واکنش‌ها را افزایش می‌دهند. عملکرد آن‌ها به ساختار فضایی، شرایط محیط، غلظت سوبسترا، مهارکننده‌ها و در برخی موارد عوامل کمکی وابسته است.</p>
+</section>
+</main>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const fa=(v,d=0)=>Number(v).toFixed(d).replace(".", "٫").replace(/\d/g,x=>"۰۱۲۳۴۵۶۷۸۹"[x]);
+const mm=(s,vmax,km)=>s<=0?0:vmax*s/(km+s);
+setTimeout(()=> $("bismillahLoader").classList.add("done"),1800);
+
+/* مرحله اول و دوم */
+let substrateBound=false,regulatorBound=false;
+let reactionTimer=null,reactionProgress=0,productCount=0,reactionStartedAt=0;
+
+function render(){
+ $("substrateGroup").setAttribute("transform",substrateBound?"translate(0 112)":"translate(0 0)");
+ $("regulatorGroup").setAttribute("transform",regulatorBound?"translate(-75 0)":"translate(0 0)");
+ $("enzymeShape").style.transform=regulatorBound?"scale(1.035,.96)":"scale(1,1)";
+ $("activeDot").classList.toggle("on",substrateBound);
+ $("regDot").classList.toggle("on",regulatorBound);
+ $("activeStatus").textContent="جایگاه فعال: "+(substrateBound?"سوبسترا متصل است":"آزاد");
+ $("regStatus").textContent="جایگاه تنظیمی: "+(regulatorBound?"تنظیم‌کننده متصل است":"آزاد");
+ $("sceneMode").textContent=regulatorBound?"حالت تنظیم‌شده":substrateBound?"اتصال سوبسترا":"حالت پایه";
+ $("explain").textContent=regulatorBound&&substrateBound
+  ?"هر دو مولکول متصل‌اند. اتصال تنظیم‌کننده شکل نمایشی جایگاه فعال را تغییر داده است."
+  :regulatorBound?"مولکول تنظیم‌کننده به جایگاه تنظیمی متصل شده است."
+  :substrateBound?"سوبسترا در جایگاه فعال قرار گرفته است."
+  :"آنزیم در حالت پایه قرار دارد.";
+ $("sceneCaption").textContent=regulatorBound&&substrateBound?"اتصال هم‌زمان سوبسترا و تنظیم‌کننده":regulatorBound?"تنظیم‌کننده به جایگاه تنظیمی متصل شد":substrateBound?"سوبسترا در جایگاه فعال قرار گرفت":"برای شروع، سوبسترا را متصل کن.";
+ $("bindSub").disabled=substrateBound||!!reactionTimer;
+ $("bindReg").disabled=regulatorBound||!!reactionTimer;
+ $("runReaction").disabled=!substrateBound||!!reactionTimer;
+ if(typeof syncThreeState==="function")syncThreeState();
+}
+$("bindSub").onclick=()=>{substrateBound=true;$("substrateGroup").style.opacity=1;$("productGroup").style.opacity=0;render();};
+$("bindReg").onclick=()=>{regulatorBound=true;render();};
+function stopReaction(){if(reactionTimer){clearInterval(reactionTimer);reactionTimer=null;}}
+function resetAll(){
+ stopReaction();substrateBound=false;regulatorBound=false;reactionProgress=0;productCount=0;
+ $("substrateGroup").style.opacity=1;$("productGroup").style.opacity=0;
+ $("productGroup").style.transform="translate(0 0)";
+ $("reactionState").textContent="آماده";$("reactionProgress").style.width="0%";
+ updateReactionUI();render();
+}
+$("unbind").onclick=()=>{stopReaction();substrateBound=false;regulatorBound=false;reactionProgress=0;$("substrateGroup").style.opacity=1;$("productGroup").style.opacity=0;$("productGroup").style.transform="translate(0 0)";$("reactionState").textContent="آماده";$("reactionProgress").style.width="0%";render();};
+$("reset").onclick=resetAll;
+function updateReactionUI(){
+ $("productCount").textContent=fa(productCount);
+ const elapsed=Math.max((Date.now()-reactionStartedAt)/60000,1/60);
+ $("reactionRate").textContent=fa(productCount/elapsed,1);
+ $("reactionProgress").style.width=reactionProgress+"%";
+}
+$("runReaction").onclick=()=>{
+ if(!substrateBound||reactionTimer)return;
+ reactionProgress=0;reactionStartedAt=Date.now();
+ $("reactionState").textContent="در حال انجام";
+ $("reactionMessage").textContent="آنزیم در حال تبدیل سوبسترا به دو محصول است…";
+ const duration=regulatorBound?5200:2600;
+ $("runReaction").disabled=true;
+ reactionTimer=setInterval(()=>{
+  reactionProgress=Math.min(100,reactionProgress+100/(duration/100));
+  $("reactionProgress").style.width=reactionProgress+"%";
+  if(reactionProgress>=100){
+   stopReaction();substrateBound=false;productCount+=2;
+   $("substrateGroup").style.opacity=0;
+   $("productGroup").style.transition="opacity .35s,transform .8s";
+   $("productGroup").style.opacity=1;$("productGroup").style.transform="translate(0 112px)";
+   $("reactionState").textContent="کامل شد";
+   $("reactionMessage").textContent="واکنش کامل شد. برای چرخه بعدی بازنشانی کن.";
+   updateReactionUI();render();syncThreeState();
+  }
+ },100);
+};
+$("clearProducts").onclick=()=>{
+ productCount=0;reactionProgress=0;$("productGroup").style.opacity=0;
+ $("productGroup").style.transform="translate(0 0)";$("reactionState").textContent="آماده";
+ $("reactionProgress").style.width="0%";updateReactionUI();syncThreeState();
+};
+
+/* رسم نمودار مشترک */
+function drawAxes(canvas,xMax,yMax,xLabel,draw){
+ const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+ const w=Math.max(280,rect.width),h=Math.max(210,rect.height);
+ canvas.width=w*dpr;canvas.height=h*dpr;
+ const c=canvas.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+ const p={l:43,r:13,t:15,b:37},pw=w-p.l-p.r,ph=h-p.t-p.b;
+ const X=x=>p.l+x/xMax*pw,Y=y=>p.t+ph-y/yMax*ph;
+ c.font="11px Vazirmatn";c.strokeStyle="#e8e1f0";c.fillStyle="#766b87";
+ for(let y=0;y<=yMax;y+=yMax/5){
+  c.beginPath();c.moveTo(p.l,Y(y));c.lineTo(w-p.r,Y(y));c.stroke();
+  c.textAlign="right";c.textBaseline="middle";c.fillText(fa(y,0),p.l-6,Y(y));
+ }
+ for(let x=0;x<=xMax;x+=xMax/4){
+  c.beginPath();c.moveTo(X(x),p.t);c.lineTo(X(x),p.t+ph);c.stroke();
+  c.textAlign="center";c.textBaseline="top";c.fillText(fa(x,0),X(x),p.t+ph+6);
+ }
+ c.fillStyle="#514469";c.textAlign="center";c.fillText(xLabel,p.l+pw/2,h-2);
+ draw(c,X,Y,p,w,h);
+}
+function curve(c,X,Y,xMax,fn,color){
+ c.beginPath();c.strokeStyle=color;c.lineWidth=3;
+ for(let i=0;i<=150;i++){let x=xMax*i/150,y=fn(x);i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y));}
+ c.stroke();
+}
+
+/* مرحله چهارم: معادله مایکلِیس–منتن و مهار غیررقابتی خالصِ شماتیک */
+function drawKinetics(){
+ const s=+$("substrateConcentration").value;
+ const reduction=+$("inhibitorStrength").value;
+ const inhibited=$("inhibitorToggle").checked;
+ const vmax=inhibited?100*(1-reduction):100;
+ drawAxes($("kineticsChart"),20,110,"غلظت نسبی سوبسترا [S]",(c,X,Y)=>{
+  curve(c,X,Y,20,x=>mm(x,100,5),"#7650c8");
+  if(inhibited)curve(c,X,Y,20,x=>mm(x,vmax,5),"#ef5b9c");
+  c.fillStyle="#292044";c.beginPath();c.arc(X(s),Y(mm(s,vmax,5)),5,0,Math.PI*2);c.fill();
+ });
+ $("substrateValue").textContent=fa(s,1);
+ $("inhibitorValue").textContent=fa(reduction,2);
+ $("currentVelocity").textContent=fa(mm(s,vmax,5),1);
+ $("vmaxValue").textContent=fa(vmax,1);
+ $("kmValue").textContent="۵";
+ $("inhibitorStrength").disabled=!inhibited;
+ $("kineticsExplanation").textContent=inhibited
+  ?"در مدل غیررقابتی خالص، Vmax کاهش می‌یابد و Km ثابت می‌ماند. مقدار انتخابی فقط پارامتر نمایشی است، نه درصد واقعی مهار."
+  :"سرعت از رابطه v = Vmax × [S] / (Km + [S]) محاسبه می‌شود. با افزایش [S]، سرعت به Vmax نزدیک می‌شود.";
+}
+["substrateConcentration","inhibitorStrength"].forEach(id=>$(id).addEventListener("input",drawKinetics));
+$("inhibitorToggle").addEventListener("change",drawKinetics);
+
+/* مرحله پنجم: منحنی مفهومی و نرمال‌شده؛ نه داده یک آنزیم مشخص */
+function gaussian(x,m,s){return Math.exp(-Math.pow((x-m)/s,2)/2);}
+function envActivity(t=+$("temperatureRange").value,ph=+$("phRange").value){
+ const tf=t<=37?.25+.75*gaussian(t,37,17):gaussian(t,37,18);
+ return Math.max(0,Math.min(1,tf*gaussian(ph,7,2.2)));
+}
+function drawEnvironment(){
+ const t=+$("temperatureRange").value,ph=+$("phRange").value,activity=envActivity(t,ph);
+ drawAxes($("environmentChart"),90,1,"دما (°C)",(c,X,Y)=>{
+  curve(c,X,Y,90,x=>x<=37?.25+.75*gaussian(x,37,17):gaussian(x,37,18),"#7650c8");
+  c.fillStyle="#ef5b9c";c.beginPath();c.arc(X(t),Y(activity),5,0,Math.PI*2);c.fill();
+ });
+ $("temperatureLabel").textContent=fa(t)+"°C";$("phLabel").textContent=fa(ph,1);
+ $("activityPercent").textContent=fa(activity,2);
+ $("environmentExplanation").textContent=
+  "شاخص محاسباتی این مدل "+fa(activity,2)+" است؛ این عدد درصد فعالیت واقعی نیست. منحنی فقط نشان می‌دهد فاصله از شرایط مرجعِ فرضی چگونه شاخص را تغییر می‌دهد. نقطه بهینه واقعی برای هر آنزیم متفاوت است.";
+}
+["temperatureRange","phRange"].forEach(id=>$(id).addEventListener("input",drawEnvironment));
+$("resetEnvironment").onclick=()=>{$("temperatureRange").value=37;$("phRange").value=7;drawEnvironment();};
+
+/* مدل سه‌بعدی آنزیم */
+let threeScene,threeCamera,threeRenderer,enzyme3D,substrate3D,productGroup;
+let threeReady=false,threeAutoRotate=true,threePhase="free";
+let activePocket,substrateTarget,substrateStart,productMeshes=[];
+let threeAnimationFrame=0;
+
+function makeOrganicBlob(T,material,scale,seed=1){
+ const geometry=new T.SphereGeometry(1,96,72);
+ const pos=geometry.attributes.position;
+ for(let i=0;i<pos.count;i++){
+  const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+  const noise=
+   .035*Math.sin(x*11+seed)*Math.cos(y*8+z*4)+
+   .025*Math.sin(y*15+seed)*Math.cos(z*10)+
+   .018*Math.sin(z*17+x*3);
+  const n=1+noise;
+  pos.setXYZ(i,x*n*scale[0],y*n*scale[1],z*n*scale[2]);
+ }
+ geometry.computeVertexNormals();
+ return new T.Mesh(geometry,material);
+}
+function makeProteinFold(T,points,radius,material){
+ const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));
+ return new T.Mesh(new T.TubeGeometry(curve,64,radius,10,false),material);
+}
+function createEnzymeModel(T){
+ const group=new T.Group();
+ const blueMat=new T.MeshPhysicalMaterial({
+  color:0x708eaa,roughness:.36,metalness:.02,
+  clearcoat:.65,clearcoatRoughness:.28
+ });
+ const lightMat=new T.MeshPhysicalMaterial({
+  color:0x9ab3c7,roughness:.4,clearcoat:.4
+ });
+ const darkMat=new T.MeshStandardMaterial({
+  color:0x1b3449,roughness:.5,metalness:.02
+ });
+ const body=makeOrganicBlob(T,blueMat,[2.5,1.8,1.25],3);
+ group.add(body);
+
+ // برآمدگی‌های پروتئینی روی سطح
+ const foldMat=new T.MeshStandardMaterial({
+  color:0xa8c1d0,roughness:.4,transparent:true,opacity:.48
+ });
+ const foldPaths=[
+  [[-1.9,.8,.65],[-1.35,1.35,.8],[-.65,1.25,.95],[.0,.95,1.0]],
+  [[-2,-.55,.8],[-1.5,-1.05,.75],[-.75,-1.1,.9],[-.15,-.75,1.0]],
+  [[-1.1,1.45,.5],[-.5,1.55,.65],[.25,1.35,.85],[.85,.9,.95]],
+  [[-1.8,.15,1.02],[-1.1,.4,1.17],[-.45,.15,1.25],[.1,-.15,1.18]],
+  [[-.95,-1.3,.55],[-.25,-1.45,.65],[.5,-1.25,.9],[1.0,-.8,1.05]],
+  [[-.2,1.45,.65],[.45,1.5,.75],[1.1,1.15,.85],[1.55,.65,.82]],
+  [[-1.9,-.15,.7],[-1.5,.4,.9],[-.9,.75,1.1],[-.3,.75,1.15]]
+ ];
+ foldPaths.forEach((p,i)=>{
+  group.add(makeProteinFold(T,p,.045+(i%3)*.012,foldMat));
+ });
+
+ // دیواره‌های خمیده اطراف حفره
+ const rimMat=new T.MeshPhysicalMaterial({
+  color:0xc2d5df,roughness:.32,clearcoat:.7
+ });
+ const rim=new T.Mesh(new T.TorusGeometry(.78,.22,32,100),rimMat);
+ rim.position.set(1.55,.02,1.02);
+ rim.rotation.set(.05,.1,-.52);
+ rim.scale.set(1.13,.82,.9);
+ group.add(rim);
+
+ // فضای داخلی جایگاه فعال
+ const cavity=new T.Mesh(
+  new T.SphereGeometry(.7,64,48),
+  new T.MeshStandardMaterial({color:0x10283b,roughness:.4})
+ );
+ cavity.position.set(1.56,.02,1.1);
+ cavity.scale.set(.93,.68,.26);
+ cavity.rotation.z=-.52;
+ group.add(cavity);
+
+ const innerRim=new T.Mesh(
+  new T.TorusGeometry(.49,.055,18,80),
+  new T.MeshBasicMaterial({color:0xf0a9d2})
+ );
+ innerRim.position.set(1.55,.02,1.27);
+ innerRim.rotation.z=-.52;
+ innerRim.scale.set(1,.72,1);
+ group.add(innerRim);
+
+ // نقاط کوچک نمایشی سطح پروتئین
+ const dotMat=new T.MeshStandardMaterial({color:0xc2d4df,roughness:.4});
+ for(let i=0;i<24;i++){
+  const a=i*2.399;
+  const x=Math.cos(a)*(1.2+(i%4)*.17);
+  const y=Math.sin(a)*(1.0+(i%3)*.15);
+  const z=.9+Math.sin(i*1.7)*.16;
+  const bead=new T.Mesh(new T.SphereGeometry(.055+(i%3)*.012,12,10),dotMat);
+  bead.position.set(x,y,z);
+  group.add(bead);
+ }
+ return group;
+}
+function createSubstrate(T){
+ const group=new T.Group();
+ const greenMat=new T.MeshPhysicalMaterial({
+  color:0x75d49b,roughness:.25,metalness:.015,
+  clearcoat:.9,clearcoatRoughness:.2
+ });
+ const core=makeOrganicBlob(T,greenMat,[.58,.48,.42],7);
+ group.add(core);
+ const accentMat=new T.MeshStandardMaterial({color:0xb5f2c8,roughness:.28});
+ const bead=new T.Mesh(new T.SphereGeometry(.14,24,18),accentMat);
+ bead.position.set(.35,.25,.24);group.add(bead);
+ const bead2=new T.Mesh(new T.SphereGeometry(.11,20,16),accentMat);
+ bead2.position.set(-.31,-.23,.25);group.add(bead2);
+ return group;
+}
+function createProducts(T){
+ const group=new T.Group();
+ const goldMat=new T.MeshPhysicalMaterial({
+  color:0xf0bf59,roughness:.23,metalness:.06,
+  clearcoat:.9,clearcoatRoughness:.18
+ });
+ const mat2=new T.MeshPhysicalMaterial({
+  color:0xffd77a,roughness:.26,clearcoat:.8
+ });
+ const p1=makeOrganicBlob(T,goldMat,[.43,.34,.32],4);
+ const p2=makeOrganicBlob(T,mat2,[.35,.4,.31],9);
+ p1.position.set(-.26,.05,0);
+ p2.position.set(.29,-.03,.02);
+ group.add(p1,p2);
+ return group;
+}
+function initThree(){
+ if(threeReady)return;
+ if(!window.THREE){
+  $("threeContainer").insertAdjacentHTML("beforeend",
+   '<div style="color:white;text-align:center;padding:35px">برای نمایش مدل سه‌بعدی، اتصال اینترنت لازم است.</div>');
+  return;
+ }
+ const T=window.THREE,container=$("threeContainer");
+ threeScene=new T.Scene();
+ threeCamera=new T.PerspectiveCamera(36,container.clientWidth/container.clientHeight,.1,100);
+ threeCamera.position.set(0,.15,9.1);
+ threeRenderer=new T.WebGLRenderer({antialias:true,alpha:true});
+ threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ threeRenderer.setSize(container.clientWidth,container.clientHeight);
+ threeRenderer.outputColorSpace=T.SRGBColorSpace;
+ threeRenderer.toneMapping=T.ACESFilmicToneMapping;
+ threeRenderer.toneMappingExposure=1.12;
+ container.insertBefore(threeRenderer.domElement,container.firstChild);
+
+ threeScene.add(new T.HemisphereLight(0xe5f5ff,0x263244,2.2));
+ const key=new T.DirectionalLight(0xffffff,3.2);
+ key.position.set(-4,6,8);threeScene.add(key);
+ const rimLight=new T.PointLight(0x9d72ff,28,16);
+ rimLight.position.set(-4,1,3);threeScene.add(rimLight);
+ const warmLight=new T.PointLight(0xffc7a2,17,13);
+ warmLight.position.set(4,3,4);threeScene.add(warmLight);
+ const frontLight=new T.PointLight(0x8dd8d0,10,12);
+ frontLight.position.set(0,-3,5);threeScene.add(frontLight);
+
+ enzyme3D=createEnzymeModel(T);
+ enzyme3D.position.set(.2,-.05,0);
+ threeScene.add(enzyme3D);
+
+ substrate3D=createSubstrate(T);
+ substrate3D.position.set(-3.3,1.65,.3);
+ threeScene.add(substrate3D);
+
+ productGroup=createProducts(T);
+ productGroup.position.set(3.2,-.1,.7);
+ productGroup.visible=false;
+ threeScene.add(productGroup);
+
+ // نشانگرهای نورانی اطراف جایگاه فعال
+ const ring=new T.Mesh(
+  new T.TorusGeometry(.35,.025,12,72),
+  new T.MeshBasicMaterial({color:0xf0a9d2,transparent:true,opacity:.8})
+ );
+ ring.position.set(1.8,.03,1.6);
+ ring.rotation.y=.2;
+ enzyme3D.add(ring);
+ activePocket=ring;
+
+ // کنترل چرخش با ماوس و لمس
+ let dragging=false,lastX=0,lastY=0;
+ const el=threeRenderer.domElement;
+ el.style.touchAction="none";
+ el.addEventListener("pointerdown",e=>{
+  dragging=true;lastX=e.clientX;lastY=e.clientY;
+  if(el.setPointerCapture)el.setPointerCapture(e.pointerId);
+ });
+ el.addEventListener("pointermove",e=>{
+  if(!dragging)return;
+  enzyme3D.rotation.y+=(e.clientX-lastX)*.008;
+  enzyme3D.rotation.x+=(e.clientY-lastY)*.008;
+  enzyme3D.rotation.x=Math.max(-1.1,Math.min(1.1,enzyme3D.rotation.x));
+  lastX=e.clientX;lastY=e.clientY;
+ });
+ ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>{
+  el.addEventListener(ev,()=>dragging=false);
+ });
+ el.addEventListener("wheel",e=>{
+  e.preventDefault();
+  threeCamera.position.z=Math.max(6.1,Math.min(14,threeCamera.position.z+e.deltaY*.009));
+ },{passive:false});
+
+ // بزرگ‌نمایی با دو انگشت
+ let pinchStart=0;
+ el.addEventListener("touchstart",e=>{
+  if(e.touches.length===2){
+   pinchStart=Math.hypot(
+    e.touches[0].clientX-e.touches[1].clientX,
+    e.touches[0].clientY-e.touches[1].clientY
+   );
+  }
+ },{passive:true});
+ el.addEventListener("touchmove",e=>{
+  if(e.touches.length!==2||!pinchStart)return;
+  const distance=Math.hypot(
+   e.touches[0].clientX-e.touches[1].clientX,
+   e.touches[0].clientY-e.touches[1].clientY
+  );
+  threeCamera.position.z=Math.max(6.1,Math.min(14,
+   threeCamera.position.z+(pinchStart-distance)*.012
+  ));
+  pinchStart=distance;
+ },{passive:true});
+
+ const resize=()=>{
+  const w=container.clientWidth,h=container.clientHeight;
+  if(!w||!h)return;
+  threeCamera.aspect=w/h;
+  threeCamera.updateProjectionMatrix();
+  threeRenderer.setSize(w,h);
+ };
+ if(window.ResizeObserver){
+  const observer=new ResizeObserver(resize);
+  observer.observe(container);
+ }else window.addEventListener("resize",resize);
+
+ const clock=new T.Clock();
+ function animate(){
+  threeAnimationFrame=requestAnimationFrame(animate);
+  const elapsed=clock.getElapsedTime();
+
+  if(threeAutoRotate&&!dragging){
+   enzyme3D.rotation.y+=.0018;
+  }
+  substrate3D.position.y+=Math.sin(elapsed*1.5)*.0009;
+  if(activePocket){
+   activePocket.material.opacity=.55+Math.sin(elapsed*2.3)*.25;
+  }
+  if(threePhase==="bound"){
+   substrate3D.position.lerp(new T.Vector3(1.15,.22,1.45),.035);
+   substrate3D.scale.lerp(new T.Vector3(.82,.82,.82),.03);
+  }
+  if(threePhase==="reacted"){
+   substrate3D.scale.lerp(new T.Vector3(.001,.001,.001),.08);
+   productGroup.visible=true;
+   productGroup.scale.lerp(new T.Vector3(1,1,1),.05);
+  }
+  if(threePhase==="released"){
+   productGroup.position.x+=(3.6-productGroup.position.x)*.025;
+   productGroup.position.y+=(.45-productGroup.position.y)*.025;
+  }
+  threeRenderer.render(threeScene,threeCamera);
+ }
+ animate();
+ threeReady=true;
+ syncThreeState();
+}
+function syncThreeState(){
+ if(!threeReady)return;
+ if(substrateBound){
+  threePhase="bound";
+  substrate3D.visible=true;
+  substrate3D.position.set(1.15,.22,1.45);
+  substrate3D.scale.set(.82,.82,.82);
+ }else if(productCount>=2){
+  threePhase="released";
+  substrate3D.visible=false;
+  productGroup.visible=true;
+  productGroup.position.set(3.2,.3,.7);
+ }else{
+  threePhase="free";
+  substrate3D.visible=true;
+  substrate3D.position.set(-3.3,1.65,.3);
+  substrate3D.scale.set(1,1,1);
+  productGroup.visible=false;
+  productGroup.position.set(3.2,-.1,.7);
+ }
+}
+function modelMessage(title,message){
+ $("modelDescription").innerHTML="<strong>"+title+"</strong> "+message;
+}
+function modelBind(){
+ if(!threeReady)return;
+ threePhase="bound";
+ substrate3D.visible=true;
+ substrate3D.position.set(-3.3,1.65,.3);
+ substrate3D.scale.set(1,1,1);
+ productGroup.visible=false;
+ modelMessage("مرحله اول:","سوبسترا به سمت حفره جایگاه فعال حرکت می‌کند و در آن قرار می‌گیرد.");
+ $("modelBind").disabled=true;
+ $("modelReact").disabled=false;
+ $("modelRelease").disabled=true;
+}
+function modelReact(){
+ if(!threeReady||threePhase!=="bound")return;
+ threePhase="reacted";
+ modelMessage("مرحله دوم:","سوبسترا در جایگاه فعال قرار گرفته و به دو محصول جداگانه تبدیل می‌شود.");
+ $("modelReact").disabled=true;
+ $("modelRelease").disabled=false;
+}
+function modelRelease(){
+ if(!threeReady||threePhase!=="reacted")return;
+ threePhase="released";
+ substrate3D.visible=false;
+ productGroup.visible=true;
+ productGroup.position.set(1.8,.1,1.2);
+ modelMessage("مرحله سوم:","دو محصول از جایگاه فعال خارج می‌شوند. آنزیم دوباره برای چرخه بعدی آماده است.");
+ $("modelRelease").disabled=true;
+ $("modelBind").disabled=false;
+}
+function modelReset(){
+ if(!threeReady)return;
+ threePhase="free";
+ substrate3D.visible=true;
+ substrate3D.position.set(-3.3,1.65,.3);
+ substrate3D.scale.set(1,1,1);
+ productGroup.visible=false;
+ productGroup.position.set(3.2,-.1,.7);
+ productGroup.scale.set(1,1,1);
+ $("modelBind").disabled=false;
+ $("modelReact").disabled=true;
+ $("modelRelease").disabled=true;
+ modelMessage("مرحله اول:","سوبسترا آماده اتصال است. دکمه اتصال سوبسترا را انتخاب کن.");
+}
+window.initThree=initThree;
+$("modelBind").onclick=modelBind;
+$("modelReact").onclick=modelReact;
+$("modelRelease").onclick=modelRelease;
+$("modelReset").onclick=modelReset;
+$("modelRotate").onclick=()=>{
+ threeAutoRotate=!threeAutoRotate;
+ $("modelRotate").textContent="چرخش خودکار: "+(threeAutoRotate?"روشن":"خاموش");
+};
+$("sync3D").onclick=()=>{initThree();syncThreeState();};
+window.addEventListener("load",()=>{if(window.THREE)initThree();});
+
+/* مرحله ششم */
+let inhibitorType="competitive";
+const inhibitorDescriptions={
+ competitive:"مهار رقابتی: مهارکننده برای اتصال به جایگاه فعال با سوبسترا رقابت می‌کند. Vmax ثابت می‌ماند اما Km ظاهری افزایش می‌یابد.",
+ noncompetitive:"مهار غیررقابتی خالص: مهارکننده به جایگاهی غیر از جایگاه فعال متصل می‌شود. Vmax کاهش می‌یابد اما Km ثابت می‌ماند.",
+ uncompetitive:"مهار نارقابتی: مهارکننده فقط به مجموعه آنزیم ـ سوبسترا (ES) متصل می‌شود. در نتیجه هم Vmax و هم Km ظاهری کاهش می‌یابند."
+};
+function inhibitorParams(){
+ const alpha=1+(+$("stage6Strength").value);
+ if(inhibitorType==="competitive")return{vmax:100,km:5*alpha};
+ if(inhibitorType==="noncompetitive")return{vmax:100/alpha,km:5};
+ return{vmax:100/alpha,km:5/alpha};
+}
+function drawInhibitor(){
+ const s=+$("stage6Substrate").value,p=inhibitorParams(),v=mm(s,p.vmax,p.km);
+ drawAxes($("inhibitorChart"),30,110,"غلظت سوبسترا [S]",(c,X,Y)=>{
+  curve(c,X,Y,30,x=>mm(x,100,5),"#7650c8");
+  curve(c,X,Y,30,x=>mm(x,p.vmax,p.km),"#ef5b9c");
+  c.fillStyle="#292044";c.beginPath();c.arc(X(s),Y(v),5,0,Math.PI*2);c.fill();
+ });
+ $("stage6SubstrateLabel").textContent=fa(s,1);
+ $("stage6StrengthLabel").textContent=fa($("stage6Strength").value,1);
+ $("stage6Vmax").textContent=fa(p.vmax,1);$("stage6Km").textContent=fa(p.km,1);
+ $("stage6Velocity").textContent=fa(v,1);$("stage6Explanation").textContent=inhibitorDescriptions[inhibitorType];
+}
+document.querySelectorAll("[data-inhibitor]").forEach(b=>b.onclick=()=>{
+ inhibitorType=b.dataset.inhibitor;
+ document.querySelectorAll("[data-inhibitor]").forEach(x=>x.classList.toggle("active",x===b));
+ drawInhibitor();
+});
+["stage6Substrate","stage6Strength"].forEach(id=>$(id).addEventListener("input",drawInhibitor));
+
+/* مرحله هفتم */
+function drawEnzymeConc(){
+ const e=+$("enzymeConc").value,vmax=100*e;
+ drawAxes($("enzymeConcChart"),5,550,"غلظت نسبی آنزیم",(c,X,Y)=>{
+  curve(c,X,Y,5,x=>100*x,"#7650c8");
+  c.fillStyle="#ef5b9c";c.beginPath();c.arc(X(e),Y(vmax),6,0,Math.PI*2);c.fill();
+ });
+ $("enzymeConcLabel").textContent=fa(e,1);$("enzymeVmax").textContent=fa(vmax,0);
+ $("enzymeConcExplain").textContent="در این مدل با غلظت نسبی "+fa(e,1)+"، مقدار Vmax برابر "+fa(vmax,0)+" واحد است؛ به شرط کافی بودن سوبسترا.";
+}
+$("enzymeConc").addEventListener("input",drawEnzymeConc);
+
+/* مرحله هشتم: نمایش مفهومی انرژی فعال‌سازی، بدون درصد کاهش ساختگی */
+function drawEnergy(){
+ const without=80,withEnzyme=42;
+ drawAxes($("energyChart"),10,100,"پیشرفت واکنش",(c,X,Y)=>{
+  function path(fn,color){
+   c.beginPath();c.strokeStyle=color;c.lineWidth=3;
+   for(let i=0;i<=120;i++){let x=10*i/120,y=fn(x);i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y));}
+   c.stroke();
+  }
+  path(x=>10+70*Math.exp(-Math.pow((x-4.3)/1.7,2)),"#7650c8");
+  path(x=>10+32*Math.exp(-Math.pow((x-3.4)/1.5,2)),"#ef5b9c");
+  c.fillStyle="#7650c8";c.textAlign="center";c.fillText("بدون آنزیم",X(7.7),Y(65));
+  c.fillStyle="#ef5b9c";c.fillText("با آنزیم",X(7.7),Y(35));
+ });
+}
+/* مرحله نهم: نقش‌ها و نمونه‌ها؛ بدون درصد فعالیت عمومی */
+const cofactors={
+ none:{title:"نیاز به عامل کمکی مشخص نیست",text:"نبود عامل کمکی فقط زمانی اثر دارد که آنزیم مورد بررسی واقعاً به آن عامل نیازمند باشد. نمی‌توان برای همه آنزیم‌ها یک فعالیت پایه تعیین کرد."},
+ mg:{title:"یون منیزیم (Mg²⁺)",text:"Mg²⁺ در بسیاری از آنزیم‌ها، از جمله برخی آنزیم‌های وابسته به نوکلئوتیدها، به پایدارسازی بارها یا اتصال سوبسترا کمک می‌کند؛ اما برای همه آنزیم‌ها ضروری نیست."},
+ zn:{title:"یون روی (Zn²⁺)",text:"Zn²⁺ در برخی آنزیم‌ها نقش ساختاری یا کاتالیتیکی دارد؛ نمونه شناخته‌شده آن کربنیک انهیدراز است. نقش آن به ساختار و سازوکار آنزیم وابسته است."},
+ nad:{title:"کوآنزیم NAD⁺",text:"NAD⁺ یک کوآنزیم آلی و حامل الکترون در واکنش‌های اکسایش ـ کاهش است. این مولکول برای آنزیم‌های وابسته به NAD لازم است، نه برای همه آنزیم‌ها."}
+};
+function drawCofactor(){
+ const key=$("cofactorType").value,v=cofactors[key];
+ $("cofactorActivity").textContent="وابسته به آنزیم";
+ $("cofactorExplain").textContent=v.title+" — "+v.text;
+ const canvas=$("cofactorChart"),rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+ const w=Math.max(280,rect.width),h=Math.max(210,rect.height);
+ canvas.width=w*dpr;canvas.height=h*dpr;
+ const c=canvas.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+ c.fillStyle="#514469";c.font="bold 14px Vazirmatn";c.textAlign="center";
+ c.fillText(v.title,w/2,42);
+ c.font="12px Vazirmatn";c.fillStyle="#766b87";
+ const descriptions={
+  none:["نیازمندی وابسته به نوع آنزیم","نبود عامل کمکی همیشه به معنی غیرفعال‌شدن نیست"],
+  mg:["یون فلزی","پایدارسازی بارها یا کمک به اتصال سوبسترا"],
+  zn:["یون فلزی","نقش ساختاری یا کاتالیتیکی در برخی آنزیم‌ها"],
+  nad:["کوآنزیم آلی","انتقال الکترون در واکنش‌های اکسایش ـ کاهش"]
+ }[key];
+ c.fillText(descriptions[0],w/2,h/2-5);
+ c.fillText(descriptions[1],w/2,h/2+25);
+ c.strokeStyle="#e8e1f0";c.lineWidth=1;c.beginPath();c.moveTo(24,h-42);c.lineTo(w-24,h-42);c.stroke();
+ c.fillStyle="#7650c8";c.fillRect(w/2-34,h-49,68,7);
+}
+$("cofactorType").addEventListener("change",drawCofactor);
+
+/* مرحله دهم: روند کیفی و شماتیک؛ خروجی درصد واقعی نیست */
+function denaturationModel(){
+ const t=+$("denatTemp").value,ph=+$("denatPh").value,chemical=+$("denatChemical").value;
+ const tempStress=t<=37?Math.max(0,(37-t)*.12):Math.min(85,Math.pow((t-37)/35,1.55)*78);
+ const phStress=Math.min(88,Math.pow(Math.abs(ph-7)/7,1.45)*88);
+ const factor={urea:.72,detergent:.92,solvent:.82}[$("denatAgent").value];
+ const stress=Math.min(100,tempStress+phStress+chemical*factor);
+ const structure=Math.max(0,100-stress);
+ const activity=structure*structure/100;
+ const level=n=>n>=70?"زیاد":n>=35?"متوسط":"کم";
+ return{structure,activity,damage:100-structure,structureLevel:level(structure),activityLevel:level(activity),damageLevel:level(100-structure)};
+}
+function drawDenaturation(){
+ const t=+$("denatTemp").value,ph=+$("denatPh").value,chemical=+$("denatChemical").value;
+ const d=denaturationModel();
+ $("denatTempLabel").textContent=fa(t)+"°C";$("denatPhLabel").textContent=fa(ph,1);
+ $("denatChemicalLabel").textContent=fa(chemical);
+ $("denatActivity").textContent=d.activityLevel;$("denatStructure").textContent=d.structureLevel;
+ $("denatDamage").textContent=d.damageLevel;$("denatRemaining").textContent=d.activityLevel;
+ $("denatMessage").textContent=d.activity>=70
+  ?"در این مدل شماتیک، تغییر ساختار کم برآورد شده است؛ این خروجی اندازه‌گیری واقعی نیست."
+  :d.activity>=35?"در این مدل شماتیک، تغییرات متوسط و افت فعالیت نمایش داده می‌شود؛ پاسخ واقعی به نوع پروتئین وابسته است."
+  :"در این مدل شماتیک، تغییر ساختار زیاد برآورد شده است؛ برای نتیجه آزمایشگاهی باید داده همان آنزیم بررسی شود.";
+ drawAxes($("denaturationCanvas"),100,100,"شاخص شماتیک تغییر ساختار",(c,X,Y)=>{
+  c.beginPath();c.lineWidth=13;c.lineCap="round";
+  c.strokeStyle="#e8e1f0";c.arc(X(50),Y(50),Math.min(65,(Y(0)-Y(100))*.34),0,Math.PI*2);c.stroke();
+  c.beginPath();c.lineWidth=13;c.strokeStyle="#ef5b9c";
+  c.arc(X(50),Y(50),Math.min(65,(Y(0)-Y(100))*.34),-Math.PI/2,-Math.PI/2+Math.PI*2*d.damage/100);c.stroke();
+  c.fillStyle="#514469";c.textAlign="center";c.font="bold 14px Vazirmatn";
+  c.fillText(d.damageLevel,X(50),Y(50)+6);
+ });
+}
+["denatTemp","denatPh","denatChemical","denatAgent"].forEach(id=>{
+ $(id).addEventListener("input",drawDenaturation);
+ $(id).addEventListener("change",drawDenaturation);
+});
+$("denatReset").onclick=()=>{
+ $("denatTemp").value=37;$("denatPh").value=7;$("denatChemical").value=0;
+ $("denatAgent").value="urea";drawDenaturation();
+};
+$("denatExtreme").onclick=()=>{
+ $("denatTemp").value=90;$("denatPh").value=2;$("denatChemical").value=80;drawDenaturation();
+};
+
+/* اجرای اولیه */
+function drawAll(){
+ drawKinetics();drawEnvironment();drawInhibitor();drawEnzymeConc();
+ drawEnergy();drawCofactor();drawDenaturation();
+}
+render();
+updateReactionUI();
+drawAll();
+modelReset();
+
+window.addEventListener("resize",()=>{drawAll();});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"
+ onload="if(window.initThree)window.initThree()"></script>
+</body>
+</html>
