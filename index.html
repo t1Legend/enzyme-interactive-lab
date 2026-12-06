@@ -145,6 +145,42 @@ select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;b
  font-size:12px;line-height:2;color:#625875;margin-top:11px
 }
 .stage10{scroll-margin-top:15px}
+/* تم تاریک قابل انتخاب */
+body.dark-theme{
+ --ink:#f2ecff;--muted:#c0b5d2;--purple:#ad8af2;--pink:#ff83b7;
+ --green:#9bd96c;--line:#463957;--shadow:0 16px 42px #00000055;
+ color:var(--ink);
+ background:radial-gradient(circle at 12% 8%,#34263f 0,transparent 30%),radial-gradient(circle at 90% 30%,#1d382d 0,transparent 28%),#15121d;
+}
+body.dark-theme .panel,body.dark-theme .info,body.dark-theme .controls-box,
+body.dark-theme .metric,body.dark-theme .status,body.dark-theme .chartbox,
+body.dark-theme .model-description,body.dark-theme .explain{
+ background:#241d30;color:#d9cfe8;border-color:#463957;
+}
+body.dark-theme .panel h3,body.dark-theme .info h4,body.dark-theme .intro h2,
+body.dark-theme .brand h1,body.dark-theme .model-title{color:#f3eaff}
+body.dark-theme .pill,body.dark-theme select,body.dark-theme input:not([type=range]){
+ background:#30263e;color:#eee5fa;border-color:#554567
+}
+body.dark-theme .scene{
+ background:linear-gradient(145deg,#2c2238,#211a2d);border:1px solid #493958
+}
+body.dark-theme .scene-caption,body.dark-theme .legend,body.dark-theme .model-key{color:#d1c4e3}
+body.dark-theme #threeContainer{
+ background:radial-gradient(ellipse at 50% 42%,#44344f 0%,#2b2038 58%,#1d1728 100%);
+ border-color:#59446e;box-shadow:inset 0 0 55px #ad8af222,0 12px 30px #0005
+}
+body.dark-theme .model-label,body.dark-theme .three-help{
+ color:#f5edff!important;background:#241b30e8;border-color:#59446e;text-shadow:none
+}
+body.dark-theme .btn{background:#3a2d4b;color:#eee5fa}
+body.dark-theme .btn.primary{background:#7954c4;color:white}
+body.dark-theme .btn.green{background:#294326;color:#c5f3a5}
+body.dark-theme .btn.pink{background:#51283e;color:#ffc2dc}
+body.dark-theme .progress{background:#443750}
+body.dark-theme .logo{background:linear-gradient(145deg,#7650c8,#432c73)}
+.theme-toggle{display:inline-flex;align-items:center;gap:7px}
+.theme-toggle .theme-icon{font-size:16px;line-height:1}
 #bismillahLoader{
  position:fixed;inset:0;z-index:99999;background:radial-gradient(circle,#263f50,#091925);
  color:#fff;display:flex;align-items:center;justify-content:center;
@@ -191,7 +227,10 @@ select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;b
    <p>یادگیری ساختار و فعالیت آنزیم با آزمایش‌های تعاملی</p>
   </div>
  </div>
- <span class="pill">۱۰ مرحله آموزشی</span>
+ <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">
+  <span class="pill">۱۰ مرحله آموزشی</span>
+  <button class="btn theme-toggle" id="themeToggle" type="button" aria-pressed="false"><span class="theme-icon">🌙</span><span>تم مشکی</span></button>
+ </div>
 </header>
 
 <main>
@@ -502,6 +541,24 @@ const fa=(v,d=0)=>Number(v).toFixed(d).replace(".", "٫").replace(/\d/g,x=>"۰۱
 const mm=(s,vmax,km)=>s<=0?0:vmax*s/(km+s);
 setTimeout(()=> $("bismillahLoader").classList.add("done"),1800);
 
+/* تغییر تم روشن و مشکی */
+(function setupTheme(){
+ const button=$("themeToggle");
+ if(!button)return;
+ let dark=false;
+ try{dark=localStorage.getItem("enzymeLabTheme")==="dark";}catch(e){}
+ function applyTheme(){
+  document.body.classList.toggle("dark-theme",dark);
+  button.setAttribute("aria-pressed",dark?"true":"false");
+  button.innerHTML=dark?'<span class="theme-icon">☀️</span><span>تم روشن</span>':'<span class="theme-icon">🌙</span><span>تم مشکی</span>';
+ }
+ button.addEventListener("click",()=>{
+  dark=!dark;applyTheme();
+  try{localStorage.setItem("enzymeLabTheme",dark?"dark":"light");}catch(e){}
+ });
+ applyTheme();
+})();
+
 /* مرحله اول و دوم */
 let substrateBound=false,regulatorBound=false;
 let reactionTimer=null,reactionProgress=0,productCount=0,reactionStartedAt=0;
@@ -712,8 +769,9 @@ function createProducts(T){
  const gold=new T.MeshStandardMaterial({color:0xe9bd18,roughness:.8});
  const p1=new T.Mesh(new T.SphereGeometry(.25,24,18),gold);
  const p2=new T.Mesh(new T.SphereGeometry(.23,24,18),gold);
- p1.position.set(-.20,0,0);p2.position.set(.22,-.04,.02);
- p1.scale.set(1.1,.8,.8);p2.scale.set(.9,1,.8);group.add(p1,p2);
+ // دو محصول از ابتدا کنار هم و با فاصله‌ی مشخص ساخته می‌شوند.
+ p1.position.set(-.34,.02,.02);p2.position.set(.34,-.03,.04);
+ p1.scale.set(1.05,.82,.82);p2.scale.set(.88,1,.82);group.add(p1,p2);
  return group;
 }
 function initThree(){
@@ -758,7 +816,8 @@ function initThree(){
  threeScene.add(regulator3D);
 
  productGroup=createProducts(T);
- productGroup.position.set(2.9,-.15,.8);
+ // محصولات در مرکزِ بالای جایگاه فعال ظاهر می‌شوند، نه کنار تنظیم‌کننده.
+ productGroup.position.set(0,1.35,.95);
  productGroup.visible=false;
  threeScene.add(productGroup);
 
@@ -844,8 +903,10 @@ function initThree(){
    productGroup.scale.lerp(new T.Vector3(1,1,1),.05);
   }
   if(threePhase==="released"){
-   productGroup.position.x+=(3.0-productGroup.position.x)*.025;
-   productGroup.position.y+=(.15-productGroup.position.y)*.025;
+   // محصولات پس از تشکیل، از حفره‌ی بالایی به سمت بالا و دور از تنظیم‌کننده آزاد می‌شوند.
+   productGroup.position.x+=(0-productGroup.position.x)*.035;
+   productGroup.position.y+=(2.55-productGroup.position.y)*.035;
+   productGroup.position.z+=(.9-productGroup.position.z)*.035;
   }
   threeRenderer.render(threeScene,threeCamera);
  }
@@ -864,14 +925,16 @@ function syncThreeState(){
   threePhase="released";
   substrate3D.visible=false;
   productGroup.visible=true;
-  productGroup.position.set(2.9,.3,.8);
+  productGroup.scale.set(1,1,1);
+  productGroup.position.set(0,1.35,.95);
  }else{
   threePhase="free";
   substrate3D.visible=true;
   substrate3D.position.set(-.02,1.55,.48);
   substrate3D.scale.set(1,1,1);
   productGroup.visible=false;
-  productGroup.position.set(2.9,-.15,.8);
+  productGroup.position.set(0,1.35,.95);
+  productGroup.scale.set(1,1,1);
  }
 }
 function modelMessage(title,message){
@@ -884,6 +947,8 @@ function modelBind(){
  substrate3D.position.set(-.02,2.05,.48);
  substrate3D.scale.set(1,1,1);
  productGroup.visible=false;
+ productGroup.position.set(0,1.35,.95);
+ productGroup.scale.set(1,1,1);
  modelMessage("مرحله اول:","سوبسترا به سمت حفره جایگاه فعال حرکت می‌کند و در آن قرار می‌گیرد.");
  $("modelBind").disabled=true;
  $("modelReact").disabled=false;
@@ -892,7 +957,11 @@ function modelBind(){
 function modelReact(){
  if(!threeReady||threePhase!=="bound")return;
  threePhase="reacted";
- modelMessage("مرحله دوم:","سوبسترا در جایگاه فعال قرار گرفته و به دو محصول جداگانه تبدیل می‌شود.");
+ substrate3D.visible=false;
+ productGroup.visible=true;
+ productGroup.position.set(0,1.35,.95);
+ productGroup.scale.set(.08,.08,.08);
+ modelMessage("مرحله دوم:","سوبسترا در جایگاه فعال به دو محصول جداگانه تبدیل می‌شود؛ محصولات ابتدا در همان جایگاه ظاهر می‌شوند.");
  $("modelReact").disabled=true;
  $("modelRelease").disabled=false;
 }
@@ -901,7 +970,8 @@ function modelRelease(){
  threePhase="released";
  substrate3D.visible=false;
  productGroup.visible=true;
- productGroup.position.set(1.8,.1,1.2);
+ productGroup.position.set(0,1.35,.95);
+ productGroup.scale.set(1,1,1);
  modelMessage("مرحله سوم:","دو محصول از جایگاه فعال خارج می‌شوند. آنزیم دوباره برای چرخه بعدی آماده است.");
  $("modelRelease").disabled=true;
  $("modelBind").disabled=false;
@@ -913,7 +983,7 @@ function modelReset(){
  substrate3D.position.set(-.02,1.55,.48);
  substrate3D.scale.set(1,1,1);
  productGroup.visible=false;
- productGroup.position.set(2.9,-.15,.8);
+ productGroup.position.set(0,1.35,.95);
  productGroup.scale.set(1,1,1);
  $("modelBind").disabled=false;
  $("modelReact").disabled=true;
