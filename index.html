@@ -57,7 +57,7 @@ main{max-width:1180px;margin:auto;padding:10px 22px 55px}
 .scene svg{width:100%;max-width:650px}
 .enzyme{fill:url(#eg);stroke:#51358f;stroke-width:4}
 .site{fill:#f4eefa;stroke:#4e337f;stroke-width:3}
-.substrate{fill:url(#sg);stroke:#ad2c68;stroke-width:3}
+.substrate{fill:url(#sg);stroke:#b88700;stroke-width:3}
 .regulator{fill:url(#rg);stroke:#4e8d2b;stroke-width:3}
 .moving{transition:transform 1s cubic-bezier(.2,.8,.2,1)}
 .molecule-label{font-size:15px;font-weight:800;fill:#33264f}
@@ -108,26 +108,26 @@ select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;b
 #threeContainer{
  height:540px;position:relative;overflow:hidden;border-radius:22px;
  background:
- radial-gradient(ellipse at 50% 40%,#38596b 0%,#193749 48%,#0b1c2b 100%);
- border:1px solid #496477;
- box-shadow:inset 0 0 55px #071725aa,0 12px 30px #182f421c;
+ radial-gradient(ellipse at 50% 42%,#fffdfd 0%,#f0e9fb 58%,#e2d7f2 100%);
+ border:1px solid #d9c9ed;
+ box-shadow:inset 0 0 55px #7650c81a,0 12px 30px #37235a18;
 }
 #threeContainer canvas{display:block;width:100%;height:100%;cursor:grab}
 #threeContainer canvas:active{cursor:grabbing}
 .model-label{
- position:absolute;z-index:2;color:#fff;font-weight:800;font-size:13px;
- text-shadow:0 2px 8px #071925;pointer-events:none;
- background:#081c2c99;border:1px solid #ffffff24;
+ position:absolute;z-index:2;color:#35234f;font-weight:800;font-size:13px;
+ text-shadow:0 1px 3px #ffffff;pointer-events:none;
+ background:#ffffffd9;border:1px solid #d9c9ed;
  border-radius:9px;padding:5px 10px;backdrop-filter:blur(5px)
 }
 .label-enzyme{right:7%;top:17%}
-.label-substrate{left:8%;top:19%;color:#c6f7d8}
-.label-site{right:9%;bottom:27%;color:#ffd9f0}
-.label-product{left:8%;bottom:25%;color:#ffe3a2}
+.label-substrate{left:8%;top:19%;color:#a87900}
+.label-site{right:9%;bottom:27%;color:#7544a5}
+.label-product{left:8%;bottom:25%;color:#a87900}
 .three-help{
  position:absolute;bottom:10px;right:12px;left:12px;
- color:#e4f0f3;text-align:center;font-size:11px;
- background:#071925aa;border-radius:10px;padding:9px;pointer-events:none
+ color:#554568;text-align:center;font-size:11px;
+ background:#ffffffd9;border-radius:10px;padding:9px;pointer-events:none
 }
 .model-toolbar{
  display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center
@@ -135,7 +135,7 @@ select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;b
 .model-toolbar .btn{font-size:12px}
 .model-key{
  display:flex;gap:15px;flex-wrap:wrap;margin-top:11px;
- color:#dcebf0;font-size:11px;position:absolute;top:10px;right:12px;
+ color:#514166;font-size:11px;position:absolute;top:10px;right:12px;
  z-index:3;pointer-events:none
 }
 .model-key span{display:flex;align-items:center;gap:5px}
@@ -145,6 +145,42 @@ select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;b
  font-size:12px;line-height:2;color:#625875;margin-top:11px
 }
 .stage10{scroll-margin-top:15px}
+/* تم تاریک قابل انتخاب */
+body.dark-theme{
+ --ink:#f2ecff;--muted:#c0b5d2;--purple:#ad8af2;--pink:#ff83b7;
+ --green:#9bd96c;--line:#463957;--shadow:0 16px 42px #00000055;
+ color:var(--ink);
+ background:radial-gradient(circle at 12% 8%,#34263f 0,transparent 30%),radial-gradient(circle at 90% 30%,#1d382d 0,transparent 28%),#15121d;
+}
+body.dark-theme .panel,body.dark-theme .info,body.dark-theme .controls-box,
+body.dark-theme .metric,body.dark-theme .status,body.dark-theme .chartbox,
+body.dark-theme .model-description,body.dark-theme .explain{
+ background:#241d30;color:#d9cfe8;border-color:#463957;
+}
+body.dark-theme .panel h3,body.dark-theme .info h4,body.dark-theme .intro h2,
+body.dark-theme .brand h1,body.dark-theme .model-title{color:#f3eaff}
+body.dark-theme .pill,body.dark-theme select,body.dark-theme input:not([type=range]){
+ background:#30263e;color:#eee5fa;border-color:#554567
+}
+body.dark-theme .scene{
+ background:linear-gradient(145deg,#2c2238,#211a2d);border:1px solid #493958
+}
+body.dark-theme .scene-caption,body.dark-theme .legend,body.dark-theme .model-key{color:#d1c4e3}
+body.dark-theme #threeContainer{
+ background:radial-gradient(ellipse at 50% 42%,#44344f 0%,#2b2038 58%,#1d1728 100%);
+ border-color:#59446e;box-shadow:inset 0 0 55px #ad8af222,0 12px 30px #0005
+}
+body.dark-theme .model-label,body.dark-theme .three-help{
+ color:#f5edff!important;background:#241b30e8;border-color:#59446e;text-shadow:none
+}
+body.dark-theme .btn{background:#3a2d4b;color:#eee5fa}
+body.dark-theme .btn.primary{background:#7954c4;color:white}
+body.dark-theme .btn.green{background:#294326;color:#c5f3a5}
+body.dark-theme .btn.pink{background:#51283e;color:#ffc2dc}
+body.dark-theme .progress{background:#443750}
+body.dark-theme .logo{background:linear-gradient(145deg,#7650c8,#432c73)}
+.theme-toggle{display:inline-flex;align-items:center;gap:7px}
+.theme-toggle .theme-icon{font-size:16px;line-height:1}
 #bismillahLoader{
  position:fixed;inset:0;z-index:99999;background:radial-gradient(circle,#263f50,#091925);
  color:#fff;display:flex;align-items:center;justify-content:center;
@@ -191,7 +227,10 @@ select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;b
    <p>یادگیری ساختار و فعالیت آنزیم با آزمایش‌های تعاملی</p>
   </div>
  </div>
- <span class="pill">۱۰ مرحله آموزشی</span>
+ <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">
+  <span class="pill">۱۰ مرحله آموزشی</span>
+  <button class="btn theme-toggle" id="themeToggle" type="button" aria-pressed="false"><span class="theme-icon">🌙</span><span>تم مشکی</span></button>
+ </div>
 </header>
 
 <main>
@@ -212,7 +251,7 @@ select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;b
     <svg viewBox="0 0 680 430" aria-label="مدل شماتیک آنزیم">
      <defs>
       <linearGradient id="eg"><stop stop-color="#b18af0"/><stop offset=".55" stop-color="#855bd0"/><stop offset="1" stop-color="#5e3b9e"/></linearGradient>
-      <linearGradient id="sg"><stop stop-color="#ff9bc4"/><stop offset="1" stop-color="#e94d91"/></linearGradient>
+      <linearGradient id="sg"><stop stop-color="#fff36b"/><stop offset=".55" stop-color="#ffd928"/><stop offset="1" stop-color="#e7a900"/></linearGradient>
       <linearGradient id="rg"><stop stop-color="#c4f18d"/><stop offset="1" stop-color="#79bd42"/></linearGradient>
      </defs>
      <g id="enzymeShape">
@@ -328,13 +367,15 @@ select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;b
  <h4 class="model-title">مدل سه‌بعدی آنزیم</h4>
  <div id="threeContainer" aria-label="مدل سه‌بعدی آنزیم و جایگاه فعال">
   <div class="model-key">
-   <span><i style="background:#718da9"></i>آنزیم</span>
-   <span><i style="background:#77d6a0"></i>سوبسترا</span>
-   <span><i style="background:#f1c15f"></i>محصولات</span>
+   <span><i style="background:#7650b8"></i>آنزیم</span>
+   <span><i style="background:#ffd52a"></i>سوبسترا (S)</span>
+   <span><i style="background:#21b45b"></i>تنظیم‌کننده (R)</span>
+   <span><i style="background:#f1b83d"></i>محصولات</span>
   </div>
   <div class="model-label label-enzyme">آنزیم</div>
   <div class="model-label label-substrate">سوبسترا</div>
   <div class="model-label label-site">جایگاه فعال</div>
+  <div class="model-label" style="right:7%;top:55%;color:#16863c">تنظیم‌کننده R</div>
   <div class="model-label label-product">محصولات</div>
   <div class="three-help">مدل را با ماوس یا انگشت بچرخان؛ با اسکرول یا دو انگشت بزرگ‌نمایی کن.</div>
  </div>
@@ -500,6 +541,24 @@ const fa=(v,d=0)=>Number(v).toFixed(d).replace(".", "٫").replace(/\d/g,x=>"۰۱
 const mm=(s,vmax,km)=>s<=0?0:vmax*s/(km+s);
 setTimeout(()=> $("bismillahLoader").classList.add("done"),1800);
 
+/* تغییر تم روشن و مشکی */
+(function setupTheme(){
+ const button=$("themeToggle");
+ if(!button)return;
+ let dark=false;
+ try{dark=localStorage.getItem("enzymeLabTheme")==="dark";}catch(e){}
+ function applyTheme(){
+  document.body.classList.toggle("dark-theme",dark);
+  button.setAttribute("aria-pressed",dark?"true":"false");
+  button.innerHTML=dark?'<span class="theme-icon">☀️</span><span>تم روشن</span>':'<span class="theme-icon">🌙</span><span>تم مشکی</span>';
+ }
+ button.addEventListener("click",()=>{
+  dark=!dark;applyTheme();
+  try{localStorage.setItem("enzymeLabTheme",dark?"dark":"light");}catch(e){}
+ });
+ applyTheme();
+})();
+
 /* مرحله اول و دوم */
 let substrateBound=false,regulatorBound=false;
 let reactionTimer=null,reactionProgress=0,productCount=0,reactionStartedAt=0;
@@ -640,133 +699,79 @@ function drawEnvironment(){
 $("resetEnvironment").onclick=()=>{$("temperatureRange").value=37;$("phRange").value=7;drawEnvironment();};
 
 /* مدل سه‌بعدی آنزیم */
-let threeScene,threeCamera,threeRenderer,enzyme3D,substrate3D,productGroup;
+let threeScene,threeCamera,threeRenderer,enzyme3D,substrate3D,regulator3D,productGroup;
 let threeReady=false,threeAutoRotate=true,threePhase="free";
 let activePocket,substrateTarget,substrateStart,productMeshes=[];
 let threeAnimationFrame=0;
 
-function makeOrganicBlob(T,material,scale,seed=1){
- const geometry=new T.SphereGeometry(1,96,72);
- const pos=geometry.attributes.position;
- for(let i=0;i<pos.count;i++){
-  const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
-  const noise=
-   .035*Math.sin(x*11+seed)*Math.cos(y*8+z*4)+
-   .025*Math.sin(y*15+seed)*Math.cos(z*10)+
-   .018*Math.sin(z*17+x*3);
-  const n=1+noise;
-  pos.setXYZ(i,x*n*scale[0],y*n*scale[1],z*n*scale[2]);
+function makeClayShape(T,points,material,depth=.72,bevel=.16){
+ const shape=new T.Shape();
+ shape.moveTo(points[0][0],points[0][1]);
+ for(let i=1;i<points.length;i++){
+  const q=points[i];
+  if(q.length===4)shape.quadraticCurveTo(q[0],q[1],q[2],q[3]);
+  else shape.lineTo(q[0],q[1]);
  }
- geometry.computeVertexNormals();
- return new T.Mesh(geometry,material);
-}
-function makeProteinFold(T,points,radius,material){
- const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));
- return new T.Mesh(new T.TubeGeometry(curve,64,radius,10,false),material);
+ shape.closePath();
+ const geo=new T.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:18});
+ geo.computeVertexNormals();
+ const mesh=new T.Mesh(geo,material);
+ mesh.position.z=-depth/2;
+ return mesh;
 }
 function createEnzymeModel(T){
  const group=new T.Group();
- const blueMat=new T.MeshPhysicalMaterial({
-  color:0x708eaa,roughness:.36,metalness:.02,
-  clearcoat:.65,clearcoatRoughness:.28
- });
- const lightMat=new T.MeshPhysicalMaterial({
-  color:0x9ab3c7,roughness:.4,clearcoat:.4
- });
- const darkMat=new T.MeshStandardMaterial({
-  color:0x1b3449,roughness:.5,metalness:.02
- });
- const body=makeOrganicBlob(T,blueMat,[2.5,1.8,1.25],3);
- group.add(body);
-
- // برآمدگی‌های پروتئینی روی سطح
- const foldMat=new T.MeshStandardMaterial({
-  color:0xa8c1d0,roughness:.4,transparent:true,opacity:.48
- });
- const foldPaths=[
-  [[-1.9,.8,.65],[-1.35,1.35,.8],[-.65,1.25,.95],[.0,.95,1.0]],
-  [[-2,-.55,.8],[-1.5,-1.05,.75],[-.75,-1.1,.9],[-.15,-.75,1.0]],
-  [[-1.1,1.45,.5],[-.5,1.55,.65],[.25,1.35,.85],[.85,.9,.95]],
-  [[-1.8,.15,1.02],[-1.1,.4,1.17],[-.45,.15,1.25],[.1,-.15,1.18]],
-  [[-.95,-1.3,.55],[-.25,-1.45,.65],[.5,-1.25,.9],[1.0,-.8,1.05]],
-  [[-.2,1.45,.65],[.45,1.5,.75],[1.1,1.15,.85],[1.55,.65,.82]],
-  [[-1.9,-.15,.7],[-1.5,.4,.9],[-.9,.75,1.1],[-.3,.75,1.15]]
+ const purple=new T.MeshPhysicalMaterial({color:0x493047,roughness:.82,metalness:0,clearcoat:.06,clearcoatRoughness:.8});
+ // بدنه‌ی یکپارچه و نامنظم، با فرورفتگی باز در لبه‌ی بالایی؛ شبیه ماکت خمیری
+ const outline=[
+  [-2.42,-.22],[-2.48,.28,-2.27,.63],[-2.18,1.08,-1.62,1.18],
+  [-1.18,1.42,-.92,1.42],[-.78,1.42],[-.70,.72,-.34,.66],
+  [.02,.60,.34,.66],[.70,.72,.78,1.42],[.94,1.42],
+  [1.35,1.48,1.68,1.20],[2.12,1.10,2.28,.58],
+  [2.50,.22,2.30,-.18],[2.42,-.70,1.75,-.88],
+  [1.44,-1.42,.88,-1.34],[.48,-1.65,.10,-1.42],
+  [-.52,-1.65,-.88,-1.35],[-1.42,-1.48,-1.72,-1.16],
+  [-2.30,-1.05,-2.38,-.55],[-2.55,-.38,-2.42,-.22]
  ];
- foldPaths.forEach((p,i)=>{
-  group.add(makeProteinFold(T,p,.045+(i%3)*.012,foldMat));
+ group.add(makeClayShape(T,outline,purple,.82,.19));
+ // سطح جلویی نرم و کمی ناهموار، بدون حلقه یا سوراخ تزئینی
+ const soft=new T.Mesh(new T.SphereGeometry(1,48,32),new T.MeshStandardMaterial({color:0x594057,roughness:.9}));
+ soft.scale.set(1.95,1.22,.10);soft.position.set(-.05,-.02,.47);group.add(soft);
+ // برجستگی‌های کوچک و کم‌ارتفاع در کناره‌ها تا حس ماکت دست‌ساز حفظ شود
+ const lobeMat=new T.MeshStandardMaterial({color:0x493047,roughness:.9});
+ [[-2.15,.42,.42],[-2.22,-.48,.38],[-1.45,-1.22,.34],[1.55,-1.18,.34],[2.18,-.42,.36],[1.98,.78,.34]].forEach(v=>{
+  const b=new T.Mesh(new T.SphereGeometry(v[2],24,18),lobeMat);
+  b.position.set(v[0],v[1],.12);b.scale.set(1.15,.9,.72);group.add(b);
  });
-
- // دیواره‌های خمیده اطراف حفره
- const rimMat=new T.MeshPhysicalMaterial({
-  color:0xc2d5df,roughness:.32,clearcoat:.7
- });
- const rim=new T.Mesh(new T.TorusGeometry(.78,.22,32,100),rimMat);
- rim.position.set(1.55,.02,1.02);
- rim.rotation.set(.05,.1,-.52);
- rim.scale.set(1.13,.82,.9);
- group.add(rim);
-
- // فضای داخلی جایگاه فعال
- const cavity=new T.Mesh(
-  new T.SphereGeometry(.7,64,48),
-  new T.MeshStandardMaterial({color:0x10283b,roughness:.4})
- );
- cavity.position.set(1.56,.02,1.1);
- cavity.scale.set(.93,.68,.26);
- cavity.rotation.z=-.52;
- group.add(cavity);
-
- const innerRim=new T.Mesh(
-  new T.TorusGeometry(.49,.055,18,80),
-  new T.MeshBasicMaterial({color:0xf0a9d2})
- );
- innerRim.position.set(1.55,.02,1.27);
- innerRim.rotation.z=-.52;
- innerRim.scale.set(1,.72,1);
- group.add(innerRim);
-
- // نقاط کوچک نمایشی سطح پروتئین
- const dotMat=new T.MeshStandardMaterial({color:0xc2d4df,roughness:.4});
- for(let i=0;i<24;i++){
-  const a=i*2.399;
-  const x=Math.cos(a)*(1.2+(i%4)*.17);
-  const y=Math.sin(a)*(1.0+(i%3)*.15);
-  const z=.9+Math.sin(i*1.7)*.16;
-  const bead=new T.Mesh(new T.SphereGeometry(.055+(i%3)*.012,12,10),dotMat);
-  bead.position.set(x,y,z);
-  group.add(bead);
- }
  return group;
 }
 function createSubstrate(T){
  const group=new T.Group();
- const greenMat=new T.MeshPhysicalMaterial({
-  color:0x75d49b,roughness:.25,metalness:.015,
-  clearcoat:.9,clearcoatRoughness:.2
- });
- const core=makeOrganicBlob(T,greenMat,[.58,.48,.42],7);
- group.add(core);
- const accentMat=new T.MeshStandardMaterial({color:0xb5f2c8,roughness:.28});
- const bead=new T.Mesh(new T.SphereGeometry(.14,24,18),accentMat);
- bead.position.set(.35,.25,.24);group.add(bead);
- const bead2=new T.Mesh(new T.SphereGeometry(.11,20,16),accentMat);
- bead2.position.set(-.31,-.23,.25);group.add(bead2);
+ const yellow=new T.MeshPhysicalMaterial({color:0xf2e900,roughness:.78,metalness:0,clearcoat:.04});
+ // قطعه‌ی زرد ذوزنقه‌ای، پهن در بالا و باریک در پایین؛ دقیقاً شبیه ماکت ارسالی
+ const pts=[[-.88,.62],[.88,.62],[.68,-.58],[-.62,-.58]];
+ group.add(makeClayShape(T,pts,yellow,.52,.09));
+ // کمی برجستگی و ناهمواری سطح خمیر
+ const top=new T.Mesh(new T.SphereGeometry(1,28,20),new T.MeshStandardMaterial({color:0xfff52c,roughness:.9}));
+ top.scale.set(.73,.18,.10);top.position.set(0,.40,.30);group.add(top);
+ return group;
+}
+function createRegulator(T){
+ const group=new T.Group();
+ const green=new T.MeshPhysicalMaterial({color:0x08b83d,roughness:.78,metalness:0,clearcoat:.04});
+ // قطعه‌ی سبز کناری با زبانه‌ی بیرون‌زده، مانند قطعه‌ی سبز ماکت
+ const pts=[[-.48,.56],[.10,.56],[.18,.30],[.72,.05],[.20,-.20],[.12,-.64],[-.40,-.64],[-.58,-.34],[-.60,.28]];
+ group.add(makeClayShape(T,pts,green,.48,.10));
  return group;
 }
 function createProducts(T){
  const group=new T.Group();
- const goldMat=new T.MeshPhysicalMaterial({
-  color:0xf0bf59,roughness:.23,metalness:.06,
-  clearcoat:.9,clearcoatRoughness:.18
- });
- const mat2=new T.MeshPhysicalMaterial({
-  color:0xffd77a,roughness:.26,clearcoat:.8
- });
- const p1=makeOrganicBlob(T,goldMat,[.43,.34,.32],4);
- const p2=makeOrganicBlob(T,mat2,[.35,.4,.31],9);
- p1.position.set(-.26,.05,0);
- p2.position.set(.29,-.03,.02);
- group.add(p1,p2);
+ const gold=new T.MeshStandardMaterial({color:0xe9bd18,roughness:.8});
+ const p1=new T.Mesh(new T.SphereGeometry(.25,24,18),gold);
+ const p2=new T.Mesh(new T.SphereGeometry(.23,24,18),gold);
+ // دو محصول از ابتدا کنار هم و با فاصله‌ی مشخص ساخته می‌شوند.
+ p1.position.set(-.34,.02,.02);p2.position.set(.34,-.03,.04);
+ p1.scale.set(1.05,.82,.82);p2.scale.set(.88,1,.82);group.add(p1,p2);
  return group;
 }
 function initThree(){
@@ -779,7 +784,7 @@ function initThree(){
  const T=window.THREE,container=$("threeContainer");
  threeScene=new T.Scene();
  threeCamera=new T.PerspectiveCamera(36,container.clientWidth/container.clientHeight,.1,100);
- threeCamera.position.set(0,.15,9.1);
+ threeCamera.position.set(0,.08,8.7);
  threeRenderer=new T.WebGLRenderer({antialias:true,alpha:true});
  threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
  threeRenderer.setSize(container.clientWidth,container.clientHeight);
@@ -788,38 +793,36 @@ function initThree(){
  threeRenderer.toneMappingExposure=1.12;
  container.insertBefore(threeRenderer.domElement,container.firstChild);
 
- threeScene.add(new T.HemisphereLight(0xe5f5ff,0x263244,2.2));
- const key=new T.DirectionalLight(0xffffff,3.2);
+ threeScene.add(new T.HemisphereLight(0xffffff,0x493047,1.65));
+ const key=new T.DirectionalLight(0xffffff,2.1);
  key.position.set(-4,6,8);threeScene.add(key);
- const rimLight=new T.PointLight(0x9d72ff,28,16);
+ const rimLight=new T.PointLight(0x9b6c9b,7,16);
  rimLight.position.set(-4,1,3);threeScene.add(rimLight);
- const warmLight=new T.PointLight(0xffc7a2,17,13);
+ const warmLight=new T.PointLight(0xfff0a3,5,13);
  warmLight.position.set(4,3,4);threeScene.add(warmLight);
- const frontLight=new T.PointLight(0x8dd8d0,10,12);
+ const frontLight=new T.PointLight(0xffffff,5,12);
  frontLight.position.set(0,-3,5);threeScene.add(frontLight);
 
  enzyme3D=createEnzymeModel(T);
- enzyme3D.position.set(.2,-.05,0);
+ enzyme3D.position.set(-.05,-.02,0);
  threeScene.add(enzyme3D);
 
  substrate3D=createSubstrate(T);
- substrate3D.position.set(-3.3,1.65,.3);
+ substrate3D.position.set(-.02,1.55,.48);
  threeScene.add(substrate3D);
 
+ regulator3D=createRegulator(T);
+ regulator3D.position.set(2.22,-.35,.55);
+ threeScene.add(regulator3D);
+
  productGroup=createProducts(T);
- productGroup.position.set(3.2,-.1,.7);
+ // محصولات در مرکزِ بالای جایگاه فعال ظاهر می‌شوند، نه کنار تنظیم‌کننده.
+ productGroup.position.set(0,1.35,.95);
  productGroup.visible=false;
  threeScene.add(productGroup);
 
- // نشانگرهای نورانی اطراف جایگاه فعال
- const ring=new T.Mesh(
-  new T.TorusGeometry(.35,.025,12,72),
-  new T.MeshBasicMaterial({color:0xf0a9d2,transparent:true,opacity:.8})
- );
- ring.position.set(1.8,.03,1.6);
- ring.rotation.y=.2;
- enzyme3D.add(ring);
- activePocket=ring;
+ // جایگاه فعال همان فرورفتگی طبیعی در لبه‌ی بالایی بدنه است؛ حلقه‌ی تزئینی حذف شده است.
+ activePocket=null;
 
  // کنترل چرخش با ماوس و لمس
  let dragging=false,lastX=0,lastY=0;
@@ -891,8 +894,8 @@ function initThree(){
    activePocket.material.opacity=.55+Math.sin(elapsed*2.3)*.25;
   }
   if(threePhase==="bound"){
-   substrate3D.position.lerp(new T.Vector3(1.15,.22,1.45),.035);
-   substrate3D.scale.lerp(new T.Vector3(.82,.82,.82),.03);
+   substrate3D.position.lerp(new T.Vector3(-.02,1.55,.48),.035);
+   substrate3D.scale.lerp(new T.Vector3(.92,.92,.92),.03);
   }
   if(threePhase==="reacted"){
    substrate3D.scale.lerp(new T.Vector3(.001,.001,.001),.08);
@@ -900,8 +903,10 @@ function initThree(){
    productGroup.scale.lerp(new T.Vector3(1,1,1),.05);
   }
   if(threePhase==="released"){
-   productGroup.position.x+=(3.6-productGroup.position.x)*.025;
-   productGroup.position.y+=(.45-productGroup.position.y)*.025;
+   // محصولات پس از تشکیل، از حفره‌ی بالایی به سمت بالا و دور از تنظیم‌کننده آزاد می‌شوند.
+   productGroup.position.x+=(0-productGroup.position.x)*.035;
+   productGroup.position.y+=(2.55-productGroup.position.y)*.035;
+   productGroup.position.z+=(.9-productGroup.position.z)*.035;
   }
   threeRenderer.render(threeScene,threeCamera);
  }
@@ -914,20 +919,22 @@ function syncThreeState(){
  if(substrateBound){
   threePhase="bound";
   substrate3D.visible=true;
-  substrate3D.position.set(1.15,.22,1.45);
-  substrate3D.scale.set(.82,.82,.82);
+  substrate3D.position.set(-.02,1.55,.48);
+  substrate3D.scale.set(.92,.92,.92);
  }else if(productCount>=2){
   threePhase="released";
   substrate3D.visible=false;
   productGroup.visible=true;
-  productGroup.position.set(3.2,.3,.7);
+  productGroup.scale.set(1,1,1);
+  productGroup.position.set(0,1.35,.95);
  }else{
   threePhase="free";
   substrate3D.visible=true;
-  substrate3D.position.set(-3.3,1.65,.3);
+  substrate3D.position.set(-.02,1.55,.48);
   substrate3D.scale.set(1,1,1);
   productGroup.visible=false;
-  productGroup.position.set(3.2,-.1,.7);
+  productGroup.position.set(0,1.35,.95);
+  productGroup.scale.set(1,1,1);
  }
 }
 function modelMessage(title,message){
@@ -937,9 +944,11 @@ function modelBind(){
  if(!threeReady)return;
  threePhase="bound";
  substrate3D.visible=true;
- substrate3D.position.set(-3.3,1.65,.3);
+ substrate3D.position.set(-.02,2.05,.48);
  substrate3D.scale.set(1,1,1);
  productGroup.visible=false;
+ productGroup.position.set(0,1.35,.95);
+ productGroup.scale.set(1,1,1);
  modelMessage("مرحله اول:","سوبسترا به سمت حفره جایگاه فعال حرکت می‌کند و در آن قرار می‌گیرد.");
  $("modelBind").disabled=true;
  $("modelReact").disabled=false;
@@ -948,7 +957,11 @@ function modelBind(){
 function modelReact(){
  if(!threeReady||threePhase!=="bound")return;
  threePhase="reacted";
- modelMessage("مرحله دوم:","سوبسترا در جایگاه فعال قرار گرفته و به دو محصول جداگانه تبدیل می‌شود.");
+ substrate3D.visible=false;
+ productGroup.visible=true;
+ productGroup.position.set(0,1.35,.95);
+ productGroup.scale.set(.08,.08,.08);
+ modelMessage("مرحله دوم:","سوبسترا در جایگاه فعال به دو محصول جداگانه تبدیل می‌شود؛ محصولات ابتدا در همان جایگاه ظاهر می‌شوند.");
  $("modelReact").disabled=true;
  $("modelRelease").disabled=false;
 }
@@ -957,7 +970,8 @@ function modelRelease(){
  threePhase="released";
  substrate3D.visible=false;
  productGroup.visible=true;
- productGroup.position.set(1.8,.1,1.2);
+ productGroup.position.set(0,1.35,.95);
+ productGroup.scale.set(1,1,1);
  modelMessage("مرحله سوم:","دو محصول از جایگاه فعال خارج می‌شوند. آنزیم دوباره برای چرخه بعدی آماده است.");
  $("modelRelease").disabled=true;
  $("modelBind").disabled=false;
@@ -966,10 +980,10 @@ function modelReset(){
  if(!threeReady)return;
  threePhase="free";
  substrate3D.visible=true;
- substrate3D.position.set(-3.3,1.65,.3);
+ substrate3D.position.set(-.02,1.55,.48);
  substrate3D.scale.set(1,1,1);
  productGroup.visible=false;
- productGroup.position.set(3.2,-.1,.7);
+ productGroup.position.set(0,1.35,.95);
  productGroup.scale.set(1,1,1);
  $("modelBind").disabled=false;
  $("modelReact").disabled=true;
