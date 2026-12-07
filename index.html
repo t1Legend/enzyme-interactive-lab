@@ -114,6 +114,8 @@ select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;b
 }
 #threeContainer canvas{display:block;width:100%;height:100%;cursor:grab}
 #threeContainer canvas:active{cursor:grabbing}
+#threeContainer canvas.model-fallback{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:none}
+#threeContainer .model-key,#threeContainer .model-label,#threeContainer .three-help{z-index:3}
 .model-label{
  position:absolute;z-index:2;color:#35234f;font-weight:800;font-size:13px;
  text-shadow:0 1px 3px #ffffff;pointer-events:none;
@@ -195,15 +197,18 @@ body.dark-theme .logo{background:linear-gradient(145deg,#7650c8,#432c73)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:800px){
  .grid2{grid-template-columns:1fr}
- #threeContainer{height:480px}
+ #threeContainer{height:460px;min-height:420px}
 }
 @media(max-width:520px){
  main{padding:8px 12px 35px}
  .panel{padding:15px}
  .grid3{grid-template-columns:1fr 1fr}
  .scene{min-height:280px}
- #threeContainer{height:390px}
+ #threeContainer{height:430px;min-height:400px;border-radius:16px}
+ #threeContainer canvas{touch-action:none}
  .model-label{font-size:10px;padding:4px 7px}
+ .model-key{font-size:9px;gap:8px;right:7px;top:7px}
+ .three-help{font-size:10px;bottom:7px;left:7px;right:7px;padding:7px}
  canvas.chart{height:235px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -703,6 +708,8 @@ let threeScene,threeCamera,threeRenderer,enzyme3D,substrate3D,regulator3D,produc
 let threeReady=false,threeAutoRotate=true,threePhase="free";
 let activePocket,substrateTarget,substrateStart,productMeshes=[];
 let threeAnimationFrame=0;
+let fallbackReady=false,fallbackCanvas=null,fallbackCtx=null;
+let fallbackAngle=0,fallbackZoom=1,fallbackAnimationFrame=0;
 
 function makeClayShape(T,points,material,depth=.72,bevel=.16){
  const shape=new T.Shape();
@@ -775,23 +782,34 @@ function createProducts(T){
  return group;
 }
 function initThree(){
- if(threeReady)return;
- if(!window.THREE){
-  $("threeContainer").insertAdjacentHTML("beforeend",
-   '<div style="color:white;text-align:center;padding:35px">برای نمایش مدل سه‌بعدی، اتصال اینترنت لازم است.</div>');
-  return;
- }
- const T=window.THREE,container=$("threeContainer");
+ if(threeReady||fallbackReady)return;
+ const container=$("threeContainer");
+ if(!window.THREE){initCanvasFallback();return;}
+ const T=window.THREE;
  threeScene=new T.Scene();
- threeCamera=new T.PerspectiveCamera(36,container.clientWidth/container.clientHeight,.1,100);
- threeCamera.position.set(0,.08,8.7);
- threeRenderer=new T.WebGLRenderer({antialias:true,alpha:true});
- threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ const initialWidth=Math.max(container.clientWidth,1);
+ threeCamera=new T.PerspectiveCamera(36,initialWidth/Math.max(container.clientHeight,1),.1,100);
+ // در موبایل دوربین عقب‌تر می‌رود تا تمام آنزیم، سوبسترا و تنظیم‌کننده داخل کادر بمانند.
+ const mobileView=initialWidth<600;
+ threeCamera.position.set(0,.08,mobileView?11.4:initialWidth<900?9.8:8.7);
+ threeCamera.lookAt(0,.05,0);
+ try{
+  threeRenderer=new T.WebGLRenderer({antialias:initialWidth>520,alpha:true,powerPreference:"default",stencil:false,depth:true});
+ }catch(webglError){
+  console.warn("WebGL unavailable; using compatible canvas model",webglError);
+  initCanvasFallback();return;
+ }
+ threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobileView?1.25:1.75));
  threeRenderer.setSize(container.clientWidth,container.clientHeight);
  threeRenderer.outputColorSpace=T.SRGBColorSpace;
  threeRenderer.toneMapping=T.ACESFilmicToneMapping;
  threeRenderer.toneMappingExposure=1.12;
  container.insertBefore(threeRenderer.domElement,container.firstChild);
+ threeRenderer.domElement.addEventListener("webglcontextlost",e=>{
+  e.preventDefault();
+  if(threeAnimationFrame)cancelAnimationFrame(threeAnimationFrame);
+  threeReady=false;initCanvasFallback();
+ },false);
 
  threeScene.add(new T.HemisphereLight(0xffffff,0x493047,1.65));
  const key=new T.DirectionalLight(0xffffff,2.1);
@@ -829,11 +847,13 @@ function initThree(){
  const el=threeRenderer.domElement;
  el.style.touchAction="none";
  el.addEventListener("pointerdown",e=>{
+  // لمس دوم برای بزرگ‌نمایی است و نباید هم‌زمان مدل را بچرخاند.
+  if(e.pointerType==="touch"&&!e.isPrimary)return;
   dragging=true;lastX=e.clientX;lastY=e.clientY;
   if(el.setPointerCapture)el.setPointerCapture(e.pointerId);
  });
  el.addEventListener("pointermove",e=>{
-  if(!dragging)return;
+  if(!dragging||(e.pointerType==="touch"&&!e.isPrimary))return;
   enzyme3D.rotation.y+=(e.clientX-lastX)*.008;
   enzyme3D.rotation.x+=(e.clientY-lastY)*.008;
   enzyme3D.rotation.x=Math.max(-1.1,Math.min(1.1,enzyme3D.rotation.x));
@@ -872,14 +892,22 @@ function initThree(){
  const resize=()=>{
   const w=container.clientWidth,h=container.clientHeight;
   if(!w||!h)return;
+  const isSmall=w<600;
   threeCamera.aspect=w/h;
+  // فاصله دوربین با عرض واقعی صفحه تنظیم می‌شود؛ در موبایل نمای بازتری داریم.
+  const targetZ=isSmall?11.4:(w<900?9.8:8.7);
+  threeCamera.position.z+=(targetZ-threeCamera.position.z)*.35;
+  threeCamera.lookAt(0,.05,0);
   threeCamera.updateProjectionMatrix();
+  threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,isSmall?1.5:2));
   threeRenderer.setSize(w,h);
  };
  if(window.ResizeObserver){
   const observer=new ResizeObserver(resize);
   observer.observe(container);
  }else window.addEventListener("resize",resize);
+ window.addEventListener("orientationchange",()=>setTimeout(resize,180));
+ if(window.visualViewport)window.visualViewport.addEventListener("resize",resize);
 
  const clock=new T.Clock();
  function animate(){
@@ -915,6 +943,7 @@ function initThree(){
  syncThreeState();
 }
 function syncThreeState(){
+ if(fallbackReady){drawFallbackModel();return;}
  if(!threeReady)return;
  if(substrateBound){
   threePhase="bound";
@@ -941,6 +970,7 @@ function modelMessage(title,message){
  $("modelDescription").innerHTML="<strong>"+title+"</strong> "+message;
 }
 function modelBind(){
+ if(fallbackReady){threePhase="bound";drawFallbackModel();modelMessage("مرحله اول:","سوبسترا به سمت حفره جایگاه فعال حرکت می‌کند و در آن قرار می‌گیرد.");$("modelBind").disabled=true;$("modelReact").disabled=false;$("modelRelease").disabled=true;return;}
  if(!threeReady)return;
  threePhase="bound";
  substrate3D.visible=true;
@@ -955,6 +985,7 @@ function modelBind(){
  $("modelRelease").disabled=true;
 }
 function modelReact(){
+ if(fallbackReady){if(threePhase!=="bound")return;threePhase="reacted";drawFallbackModel();modelMessage("مرحله دوم:","سوبسترا در جایگاه فعال به دو محصول جداگانه تبدیل می‌شود.");$("modelReact").disabled=true;$("modelRelease").disabled=false;return;}
  if(!threeReady||threePhase!=="bound")return;
  threePhase="reacted";
  substrate3D.visible=false;
@@ -966,6 +997,7 @@ function modelReact(){
  $("modelRelease").disabled=false;
 }
 function modelRelease(){
+ if(fallbackReady){if(threePhase!=="reacted")return;threePhase="released";drawFallbackModel();modelMessage("مرحله سوم:","دو محصول از جایگاه فعال خارج می‌شوند و آنزیم برای چرخه بعدی آماده است.");$("modelRelease").disabled=true;$("modelBind").disabled=false;return;}
  if(!threeReady||threePhase!=="reacted")return;
  threePhase="released";
  substrate3D.visible=false;
@@ -977,6 +1009,7 @@ function modelRelease(){
  $("modelBind").disabled=false;
 }
 function modelReset(){
+ if(fallbackReady){threePhase="free";drawFallbackModel();$("modelBind").disabled=false;$("modelReact").disabled=true;$("modelRelease").disabled=true;modelMessage("مرحله اول:","سوبسترا آماده اتصال است. دکمه اتصال سوبسترا را انتخاب کن.");return;}
  if(!threeReady)return;
  threePhase="free";
  substrate3D.visible=true;
@@ -990,6 +1023,49 @@ function modelReset(){
  $("modelRelease").disabled=true;
  modelMessage("مرحله اول:","سوبسترا آماده اتصال است. دکمه اتصال سوبسترا را انتخاب کن.");
 }
+function initCanvasFallback(){
+ if(fallbackReady)return;
+ const container=$("threeContainer"),c=document.createElement("canvas");
+ c.className="model-fallback";c.setAttribute("aria-label","مدل تعاملی آنزیم");
+ container.insertBefore(c,container.firstChild);fallbackCanvas=c;fallbackCtx=c.getContext("2d");
+ if(!fallbackCtx){container.insertAdjacentHTML("beforeend",'<p style="position:absolute;inset:45% 10px auto;text-align:center;z-index:4">نمایشگر گرافیکی این مرورگر در دسترس نیست.</p>');return;}
+ fallbackReady=true;
+ let dragging=false,lastX=0,lastY=0,pinchStart=0;
+ c.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;if(c.setPointerCapture)c.setPointerCapture(e.pointerId);});
+ c.addEventListener("pointermove",e=>{if(!dragging)return;fallbackAngle+=(e.clientX-lastX)*.009;fallbackZoom=Math.max(.78,Math.min(1.35,fallbackZoom-(e.clientY-lastY)*.002));lastX=e.clientX;lastY=e.clientY;drawFallbackModel();});
+ ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>c.addEventListener(ev,()=>dragging=false));
+ c.addEventListener("wheel",e=>{e.preventDefault();fallbackZoom=Math.max(.72,Math.min(1.4,fallbackZoom-e.deltaY*.001));drawFallbackModel();},{passive:false});
+ c.addEventListener("touchstart",e=>{if(e.touches.length===2)pinchStart=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);},{passive:true});
+ c.addEventListener("touchmove",e=>{if(e.touches.length!==2||!pinchStart)return;const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);fallbackZoom=Math.max(.72,Math.min(1.4,fallbackZoom+(d-pinchStart)*.003));pinchStart=d;drawFallbackModel();},{passive:true});
+ const resize=()=>{const r=container.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.5);c.width=Math.max(1,Math.round(r.width*dpr));c.height=Math.max(1,Math.round(r.height*dpr));c.style.width=r.width+"px";c.style.height=r.height+"px";fallbackCtx.setTransform(dpr,0,0,dpr,0,0);drawFallbackModel();};
+ if(window.ResizeObserver){const ro=new ResizeObserver(resize);ro.observe(container);}else window.addEventListener("resize",resize);
+ resize();
+ const fallbackAnimate=()=>{
+  if(!fallbackReady)return;
+  if(threeAutoRotate){fallbackAngle+=.003;drawFallbackModel();}
+  fallbackAnimationFrame=requestAnimationFrame(fallbackAnimate);
+ };
+ if(!fallbackAnimationFrame)fallbackAnimate();
+}
+function drawFallbackModel(){
+ if(!fallbackReady||!fallbackCtx)return;
+ const ctx=fallbackCtx,r=fallbackCanvas.getBoundingClientRect(),w=r.width,h=r.height;if(!w||!h)return;
+ ctx.clearRect(0,0,w,h);const cx=w*.49,cy=h*.56,scale=Math.min(w/560,h/490)*fallbackZoom;
+ ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);ctx.rotate(Math.sin(fallbackAngle)*.055);ctx.translate(-cx,-cy);
+ ctx.save();ctx.fillStyle="#27182b30";ctx.filter="blur(17px)";ctx.beginPath();ctx.ellipse(cx,cy+142,190,28,0,0,Math.PI*2);ctx.fill();ctx.restore();
+ const body=new Path2D();body.moveTo(cx-205,cy-20);body.bezierCurveTo(cx-235,cy-95,cx-180,cy-172,cx-105,cy-165);body.bezierCurveTo(cx-70,cy-220,cx-8,cy-202,cx+3,cy-150);body.bezierCurveTo(cx+20,cy-197,cx+85,cy-195,cx+111,cy-151);body.bezierCurveTo(cx+190,cy-174,cx+235,cy-108,cx+211,cy-45);body.bezierCurveTo(cx+250,cy+15,cx+205,cy+88,cx+150,cy+87);body.bezierCurveTo(cx+111,cy+157,cx+30,cy+150,cx-2,cy+112);body.bezierCurveTo(cx-66,cy+169,cx-147,cy+133,cx-142,cy+75);body.bezierCurveTo(cx-214,cy+81,cx-244,cy+22,cx-205,cy-20);body.closePath();
+ ctx.save();ctx.shadowColor="#29162f55";ctx.shadowBlur=22;ctx.shadowOffsetY=13;const purple=ctx.createLinearGradient(cx-190,cy-170,cx+185,cy+145);purple.addColorStop(0,"#76536f");purple.addColorStop(.48,"#493047");purple.addColorStop(1,"#30202f");ctx.fillStyle=purple;ctx.strokeStyle="#30202f";ctx.lineWidth=7;ctx.fill(body);ctx.stroke(body);ctx.restore();
+ ctx.save();ctx.clip(body);const shine=ctx.createRadialGradient(cx-70,cy-95,8,cx-35,cy-50,220);shine.addColorStop(0,"#ffffff40");shine.addColorStop(1,"#ffffff00");ctx.fillStyle=shine;ctx.fillRect(cx-250,cy-230,500,450);ctx.restore();
+ ctx.save();ctx.beginPath();ctx.ellipse(cx+1,cy-143,61,23,0,0,Math.PI*2);const pocket=ctx.createLinearGradient(0,cy-165,0,cy-118);pocket.addColorStop(0,"#1b1020");pocket.addColorStop(1,"#76536f");ctx.fillStyle=pocket;ctx.fill();ctx.strokeStyle="#241627";ctx.lineWidth=5;ctx.stroke();ctx.restore();
+ if(threePhase==="free"||threePhase==="bound"){
+  const sy=threePhase==="bound"?cy-157:cy-242;ctx.save();ctx.translate(cx+1,sy);ctx.beginPath();ctx.moveTo(-66,-36);ctx.lineTo(66,-36);ctx.lineTo(51,34);ctx.lineTo(-49,34);ctx.closePath();ctx.fillStyle="#f0e400";ctx.strokeStyle="#b6a900";ctx.lineWidth=5;ctx.fill();ctx.stroke();ctx.restore();
+ }
+ ctx.save();ctx.translate(cx+223,cy+3);ctx.beginPath();ctx.moveTo(-40,-55);ctx.lineTo(18,-55);ctx.lineTo(22,-28);ctx.lineTo(68,0);ctx.lineTo(22,27);ctx.lineTo(18,58);ctx.lineTo(-38,58);ctx.lineTo(-52,25);ctx.lineTo(-52,-25);ctx.closePath();ctx.fillStyle="#08b83d";ctx.strokeStyle="#087d32";ctx.lineWidth=5;ctx.fill();ctx.stroke();ctx.restore();
+ if(threePhase==="reacted"||threePhase==="released"){
+  const py=threePhase==="released"?cy-255:cy-151;[-27,27].forEach((dx,i)=>{ctx.save();ctx.translate(cx+dx,py+(i?5:-3));ctx.beginPath();ctx.ellipse(0,0,25,30,0,0,Math.PI*2);ctx.fillStyle="#e9bd18";ctx.strokeStyle="#b7860b";ctx.lineWidth=4;ctx.fill();ctx.stroke();ctx.restore();});
+ }
+ ctx.fillStyle="#ffffff65";[[-160,-28],[-130,52],[-78,88],[86,-88],[145,36],[105,100],[-35,65]].forEach(([x,y])=>{ctx.beginPath();ctx.arc(cx+x,cy+y,3.5,0,Math.PI*2);ctx.fill();});ctx.restore();
+}
 window.initThree=initThree;
 $("modelBind").onclick=modelBind;
 $("modelReact").onclick=modelReact;
@@ -997,6 +1073,7 @@ $("modelRelease").onclick=modelRelease;
 $("modelReset").onclick=modelReset;
 $("modelRotate").onclick=()=>{
  threeAutoRotate=!threeAutoRotate;
+ if(fallbackReady){fallbackAngle+=threeAutoRotate?.12:0;drawFallbackModel();}
  $("modelRotate").textContent="چرخش خودکار: "+(threeAutoRotate?"روشن":"خاموش");
 };
 $("sync3D").onclick=()=>{initThree();syncThreeState();};
@@ -1149,7 +1226,17 @@ modelReset();
 window.addEventListener("resize",()=>{drawAll();});
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"
- onload="if(window.initThree)window.initThree()"></script>
+<script>
+(function loadThreeWithFallback(){
+ const sources=[
+  "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js",
+  "https://unpkg.com/three@0.160.0/build/three.min.js",
+  "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"
+ ];let index=0,finished=false;
+ function fallback(){if(finished)return;finished=true;window.initThree&&window.initThree();}
+ function next(){if(index>=sources.length){fallback();return;}const script=document.createElement("script");script.src=sources[index++];script.async=true;script.onload=()=>{if(window.THREE){finished=true;window.initThree&&window.initThree();}else next();};script.onerror=next;document.head.appendChild(script);}
+ setTimeout(fallback,9000);next();
+})();
+</script>
 </body>
 </html>
